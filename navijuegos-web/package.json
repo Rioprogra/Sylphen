@@ -1,0 +1,17 @@
+{
+  "name": "navijuegos",
+  "version": "1.0.0",
+  "description": "Juegos virales para la cena de Navidad: salas por Wi-Fi, líder, modo tele.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.1"
+  }
+}
