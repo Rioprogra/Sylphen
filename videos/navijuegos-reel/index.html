@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Navijuegos — Reel / TikTok / Short</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#151433}
+  body{font-family:'Inter Display','Inter',sans-serif;color:#151433;-webkit-font-smoothing:antialiased}
+  #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0E4D35}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .wipe{position:absolute;inset:0}
+  .abs{position:absolute;transform-origin:50% 50%}
+  #snow{position:absolute;inset:0;pointer-events:none}
+  .emo{font-family:'Noto Color Emoji';font-weight:400}
+
+  /* header + progress (persistent) */
+  #hud{position:absolute;inset:0;pointer-events:none}
+  .hdr{position:absolute;left:540px;top:205px;transform-origin:50% 50%;white-space:nowrap;background:#151433;color:#fff;border-radius:44px;
+    padding:18px 34px;font:900 40px 'Inter Display';letter-spacing:-.5px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+  .hdr b{color:#FFC62B}
+  .prog{position:absolute;left:540px;top:318px;display:flex;gap:16px;transform-origin:50% 50%}
+  .prog i{font-style:normal;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.55);color:rgba(21,20,51,.45);
+    display:flex;align-items:center;justify-content:center;font:900 32px 'Inter Display';box-shadow:0 5px 0 rgba(21,20,51,.12)}
+  .prog i.on{background:#151433;color:#FFC62B}
+  .prog i.done{background:#151433;color:#fff;opacity:.45}
+
+  /* captions */
+  #cap{position:absolute;left:70px;width:940px;top:1420px;height:240px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
+    gap:2px 22px;transform-origin:50% 50%}
+  .w{font:900 86px/1.08 'Inter Display';letter-spacing:-1.5px;color:#fff;text-transform:uppercase;-webkit-text-stroke:14px #151433;paint-order:stroke fill;
+    display:inline-block;transform-origin:50% 60%}
+  .w.on{color:#FFE81A}
+  .w .emo{-webkit-text-stroke:0;margin-left:10px;font-size:76px}
+
+  /* hook */
+  .hook-t{position:absolute;left:0;width:1080px;top:290px;text-align:center;color:#fff;font:900 112px/0.95 'Inter Display';letter-spacing:-4px}
+  .hook-t em{font-style:normal;color:#FFC62B}
+  .stopper{position:absolute;left:290px;top:1080px;width:500px;height:150px;border-radius:30px;background:#E63946;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:16px;font:900 66px 'Inter Display';letter-spacing:-1px;box-shadow:0 12px 0 rgba(0,0,0,.28)}
+
+  /* intro: phone-size site */
+  .site{position:absolute;left:130px;top:360px;width:820px;height:1000px;background:#FFF6E9;border-radius:46px;overflow:hidden;box-shadow:0 18px 0 rgba(0,0,0,.25)}
+  .sbar{height:70px;background:#fff;display:flex;align-items:center;padding:0 28px;gap:10px;border-bottom:3px solid #F0E4D0}
+  .sbar i{width:18px;height:18px;border-radius:50%}
+  .sbar span{margin-left:18px;flex:1;height:40px;border-radius:20px;background:#F4EEE3;display:flex;align-items:center;padding:0 18px;font:600 22px 'Inter';color:#7A7590}
+  .slogo{display:flex;align-items:center;gap:14px;padding:30px 40px 6px;font:900 54px 'Inter Display';letter-spacing:-2px;color:#0E4D35}
+  .slogo .orn{width:50px;height:50px;border-radius:50%;background:#E63946;position:relative}
+  .slogo .orn:before{content:'';position:absolute;left:17px;top:-10px;width:16px;height:12px;border-radius:3px;background:#FFC62B}
+  .slogo .orn:after{content:'';position:absolute;left:10px;top:10px;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55)}
+  .ssub{padding:0 40px;font:600 26px 'Inter';color:#6B6680}
+  .sgrid{position:absolute;left:40px;top:250px;width:740px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .gc{height:110px;border-radius:22px;padding:0 22px;display:flex;align-items:center;gap:16px;color:#fff;font:800 28px/1.05 'Inter Display';position:relative}
+  .gc .ic{flex:0 0 44px;height:44px;border-radius:13px;background:rgba(255,255,255,.3)}
+  .gc .st{position:absolute;right:-8px;top:-12px;width:56px;height:56px;border-radius:50%;background:#FFC62B;color:#151433;
+    display:flex;align-items:center;justify-content:center;font:900 30px 'Inter Display';box-shadow:0 5px 0 rgba(0,0,0,.2)}
+  .sticker{position:absolute;left:700px;top:300px;width:300px;height:300px;border-radius:50%;background:#FFC62B;color:#151433;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+  .sticker b{font:900 120px/.9 'Inter Display';letter-spacing:-6px}
+  .sticker span{font:900 38px 'Inter Display'}
+  .warn{position:absolute;left:110px;top:1180px;width:860px;height:150px;border-radius:30px;background:#E63946;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:14px;font:900 58px 'Inter Display';letter-spacing:-1.5px;box-shadow:0 12px 0 rgba(0,0,0,.28)}
+
+  /* game */
+  .num{position:absolute;left:0;width:1080px;top:385px;text-align:center;font:900 230px/1 'Inter Display';letter-spacing:-10px;color:#151433}
+  .num span{color:#fff;-webkit-text-stroke:14px #151433;paint-order:stroke fill}
+  .gtitle{position:absolute;left:60px;width:960px;top:628px;text-align:center;font:900 84px/1 'Inter Display';letter-spacing:-3px;color:#151433}
+  .card{position:absolute;left:160px;top:690px;width:760px;height:820px;border-radius:56px;overflow:hidden;transform-origin:50% 50%}
+  .card svg{position:absolute;left:0;top:0}
+  .card .bn{position:absolute;left:44px;top:30px;font:900 200px/1 'Inter Display';color:rgba(255,255,255,.25);letter-spacing:-8px}
+
+  /* cta */
+  .c-title{position:absolute;left:0;width:1080px;top:330px;text-align:center;color:#fff;font:900 116px/.95 'Inter Display';letter-spacing:-4.5px}
+  .c-title em{font-style:normal;color:#FFC62B}
+  .c-row{position:absolute;left:110px;width:860px;height:118px;border-radius:30px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 30px;
+    font:800 40px/1.1 'Inter Display';letter-spacing:-1px;color:#151433;box-shadow:0 9px 0 rgba(0,0,0,.25)}
+  .c-row .emo{font-size:60px}
+  .c-list{position:absolute;left:150px;top:900px;width:780px;display:flex;flex-direction:column;gap:12px}
+  .c-pill{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.12);color:#fff;border-radius:40px;padding:10px 26px 10px 10px;
+    font:800 36px 'Inter Display';letter-spacing:-.5px}
+  .c-pill i{font-style:normal;flex:0 0 56px;height:56px;border-radius:50%;background:#FFC62B;color:#151433;font:900 30px 'Inter Display';
+    display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="timeline.js"></script>
+<script>const W = 1080, H = 1920, FPS = 30;</script>
+<script src="ill.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   NAVIJUEGOS — REEL / TIKTOK / SHORT (1080x1920), timed to the narration
+   Every frame is a pure function of t: window.renderAt(t)
+   ===================================================================== */
+const TL = window.TL, DUR = TL.dur, SEG = Object.fromEntries(TL.segs.map(s => [s.key, s]));
+window.DEMO = { width: W, height: H, fps: FPS, duration: DUR };
+const wordT = (key, match, nth = 0) => { // absolute time of the nth word that starts with `match`
+  const ws = SEG[key].words.filter(w => w.w.toLowerCase().replace(/[^a-záéíóúñü]/g, '').startsWith(match.toLowerCase()));
+  return ws.length ? ws[Math.min(nth, ws.length - 1)].t : SEG[key].start;
+};
+const hud = el('div', '', null); hud.id = 'hud';
+// shake (closed form) triggered at number slams
+const SLAMS = [];
+function shake(t) { let x = 0, y = 0; for (const s of SLAMS) { const d = t - s; if (d >= 0 && d < .45) { const k = Math.exp(-d * 9) * 16; x += k * Math.sin(d * 83); y += k * Math.cos(d * 71); } } return [x, y]; }
+
+/* ---------------- HOOK: everybody on their phone ---------------- */
+function buildHook() {
+  const s = SEG.hook, root = el('div', 'scene', stage); root.style.background = '#1B2A4A';
+  const title = el('div', 'hook-t abs', root, '¿Tu cena de<br><em>Navidad</em> es así?');
+  const svg = sv('svg', { width: 1080, height: 1920, viewBox: '0 0 1080 1920', style: 'position:absolute;left:0;top:0' }, root);
+  // garland
+  sv('path', { d: 'M-20 560 Q270 660 540 560 T1100 560', stroke: '#17714B', 'stroke-width': 26, fill: 'none' }, svg);
+  const lights = [80, 220, 360, 500, 640, 780, 920, 1040].map((x, i) => sv('circle', { cx: x, cy: 560 + 50 * Math.sin((x / 1080) * Math.PI * 2 + 1.6) * 0 + (i % 2 ? 40 : 30), r: 18, fill: ['#E63946', '#FFC62B', '#2EE6A8', '#3D5AFE'][i % 4] }, svg));
+  // table + people with phones
+  const ppl = [];
+  [[200, '#E63946', '#F4C7A1'], [420, '#3D5AFE', '#C98B62'], [660, '#17714B', '#F4C7A1'], [880, '#FFC62B', '#8D5A3B']].forEach(([x, c, sk], i) => {
+    const g = sv('g', {}, svg);
+    sv('path', { d: `M${x - 100} 1260 Q${x - 100} 1000 ${x} 1000 Q${x + 100} 1000 ${x + 100} 1260Z`, fill: c }, g);
+    const head = sv('g', {}, g);
+    sv('circle', { cx: x, cy: 900, r: 80, fill: sk }, head);
+    sv('path', { d: `M${x - 34} 905 h22 M${x + 12} 905 h22`, stroke: '#151433', 'stroke-width': 7, 'stroke-linecap': 'round' }, head);
+    sv('path', { d: `M${x - 16} 950 h32`, stroke: '#151433', 'stroke-width': 6, 'stroke-linecap': 'round' }, head);
+    const ph = sv('g', {}, g);
+    sv('rect', { x: x - 38, y: 1040, width: 76, height: 120, rx: 14, fill: '#151433' }, ph);
+    sv('rect', { x: x - 30, y: 1050, width: 60, height: 96, rx: 8, fill: '#8FD3FF' }, ph);
+    sv('path', { d: `M${x - 30} 1060 L${x - 140} 920 L${x + 140} 920 L${x + 30} 1060Z`, fill: '#8FD3FF', opacity: .16 }, ph);
+    const z = sv('text', { x: x + 50, y: 790, 'font-family': 'Inter Display', 'font-weight': 900, 'font-size': 54, fill: '#fff' }, svg); z.textContent = 'z';
+    ppl.push({ g, head, z, x });
+  });
+  sv('rect', { x: -20, y: 1230, width: 1120, height: 120, rx: 0, fill: '#9C6B4E' }, svg);
+  sv('rect', { x: -20, y: 1230, width: 1120, height: 26, fill: '#B9845F' }, svg);
+  // turkey + candles on the table
+  sv('ellipse', { cx: 540, cy: 1230, rx: 150, ry: 26, fill: '#fff' }, svg);
+  sv('path', { d: 'M430 1225 Q430 1110 540 1110 Q650 1110 650 1225Z', fill: '#C8742E' }, svg);
+  sv('circle', { cx: 670, cy: 1150, r: 22, fill: '#fff' }, svg); sv('rect', { x: 620, y: 1170, width: 50, height: 22, rx: 11, fill: '#E7B48A' }, svg);
+  const stop = el('div', 'stopper abs', root, 'GUÁRDALO <span class="emo">🔖</span>');
+  s.update = (u, t) => {
+    tf(title, { s: 1 + .03 * Math.sin(u * 5), y: -6 * Math.abs(Math.sin(u * 5)) });
+    lights.forEach((l, i) => l.setAttribute('opacity', .45 + .55 * (Math.sin(u * 6 + i * 1.7) > 0 ? 1 : 0)));
+    ppl.forEach((p, i) => {
+      stf(p.head, { cx: p.x, cy: 980, r: 14 + 3 * Math.sin(u * 1.5 + i), y: 8 });
+      const ph = ((u * .55 + i * .27) % 1);
+      stf(p.z, { cx: p.x + 50, cy: 790, x: 30 * ph, y: -140 * ph, s: .6 + .8 * ph, o: Math.sin(Math.PI * ph) });
+    });
+    const sp = pop(t, wordT('hook', 'guarda') - .05, .45);
+    tf(stop, { s: sp.s, o: sp.o, r: -4 + 2 * Math.sin(u * 7) });
+  };
+  return { key: 'hook', start: 0, root, accent: null, update: s.update };
+}
+
+/* ---------------- INTRO: the site, +50, top 5, warning ---------------- */
+function buildIntro() {
+  const S = SEG.intro, root = el('div', 'scene', stage); root.style.background = '#0E4D35';
+  const accent = el('div', 'wipe', stage); stage.insertBefore(accent, root); accent.style.background = '#FFC62B';
+  const site = el('div', 'site abs', root);
+  const bar = el('div', 'sbar', site); ['#FF5F57', '#FEBC2E', '#28C840'].forEach(c => el('i', '', bar).style.background = c); el('span', '', bar, 'navijuegos');
+  el('div', 'slogo', site, '<span class="orn"></span>Navijuegos'); el('div', 'ssub', site, 'Juegos creativos para la cena de Navidad');
+  const grid = el('div', 'sgrid', site);
+  const NAMES = ['Mímica Navideña', 'Trivia de Renos', 'El Regalo Ladrón', 'Bingo Navideño', 'El Elfo Espía', 'Dibuja la Navidad', 'Adivina el Regalo', 'Tararea el Villancico', 'Cadena de Deseos', 'Karaoke Polar', 'Dos Verdades y una Mentira', 'Búsqueda del Tesoro'];
+  const COLS = ['#E63946', '#8E7CC3', '#E0A100', '#5BA8A0', '#9C6B4E', '#17714B', '#E07A5F', '#3D5AFE', '#6D9DC5', '#B5838D', '#C2185B', '#7A9E3B'];
+  const RANK = { 0: 2, 2: 1, 5: 3, 7: 5, 10: 4 };
+  const cards = NAMES.map((n, i) => { const c = el('div', 'gc abs', grid); c.style.background = COLS[i]; el('div', 'ic', c); el('div', '', c, n); const st = RANK[i] ? el('div', 'st abs', c, RANK[i]) : null; return { c, st, top: !!RANK[i], i }; });
+  const sticker = el('div', 'sticker abs', root, '<b>+50</b><span>JUEGOS</span>');
+  const warn = el('div', 'warn abs', root, '<span class="emo">⚠️</span> EL #1 CAUSA PELEAS <span class="emo">🥊</span>');
+  const t50 = wordT('intro', 'cincuenta'), t5 = wordT('intro', 'cinco'), tw = wordT('intro', 'Ojo');
+  const update = (u, t) => {
+    const p = pop(u, .1, .6);
+    const push = inOutCubic(P(t, SEG.g5.start - .5, .5));
+    tf(site, { s: p.s * (1 - .04 * P(t, tw, .4)) * (1 + .2 * push), o: p.o, y: -10 * Math.sin(u * 1.5) });
+    cards.forEach(({ c, st, top, i }) => {
+      const a = .45 + i * .06, pp = pop(u, a, .45);
+      const hl = inOutCubic(P(t, t5 + (top ? i * .03 : 0), .4));
+      tf(c, { s: pp.s * (top ? 1 + .05 * hl : 1 - .04 * hl), o: pp.o * (1 - .6 * (top ? 0 : hl)) });
+      if (st) tf(st, pop(t, t5 + .1 + i * .04, .45));
+    });
+    tf(sticker, { ...pop(t, t50 - .05, .5), r: -12 + 5 * Math.sin(u * 3) });
+    const wp = pop(t, tw - .05, .5);
+    tf(warn, { s: wp.s, o: wp.o, r: 2 * Math.sin(u * 17) * P(t, tw, .1) * (1 - P(t, tw + .8, .5)) - 2 });
+  };
+  return { key: 'intro', start: S.start - .08, root, accent, origin: [540, 960], update };
+}
+
+/* ---------------- GAMES (countdown 5 → 1) ---------------- */
+// rank, segment, GAMES index (ill.js), illustration-time anchors [word, illT]
+const ORDER = [
+  { rank: 5, key: 'g5', gi: 3, anchors: [['Alguien', 2.0], ['palabra', 5.4], ['adivina', 8.5], ['punto', 9.0]] },
+  { rank: 4, key: 'g4', gi: 4, anchors: [['Cuentas', 2.0], ['reales', 4.3], ['inventado', 7.6], ['nadie', 8.6], ['ganas', 10.4]] },
+  { rank: 3, key: 'g3', gi: 2, anchors: [['dibujas', 2.4], ['Prohibido', 5.0], ['letras', 5.6], ['segundos', 8.4]] },
+  { rank: 2, key: 'g2', gi: 0, anchors: [['Actúas', 4.4], ['hablar', 5.4], ['minuto', 8.1], ['abuela', 9.0]] },
+  { rank: 1, key: 'g1', gi: 1, anchors: [['trae', 1.0], ['turno', 2.4], ['robas', 5.6], ['tres', 7.9], ['peleas', 9.8]] },
+];
+const BGS = { 3: '#C9D3FF', 4: '#FFC8DC', 2: '#BFF0D8', 0: '#FFD0CA', 1: '#FFE9A8' };
+function buildGame(o) {
+  const S = SEG[o.key], G = GAMES[o.gi];
+  const accent = el('div', 'wipe', stage); accent.style.background = '#151433';
+  const root = el('div', 'scene', stage); root.style.background = BGS[o.gi];
+  const num = el('div', 'num abs', root, `<span>#</span>${o.rank}`);
+  const title = el('div', 'gtitle abs', root, G.name);
+  title.style.whiteSpace = 'nowrap'; title.style.fontSize = Math.min(84, Math.floor(84 * 900 / (G.name.length * 41))) + 'px';
+  const card = el('div', 'card abs', root); card.style.background = G.color;
+  const svg = sv('svg', { width: 760, height: 820, viewBox: '0 0 760 820' }, card);
+  const upd = ILL[o.gi](svg);
+  // time map scene -> illustration
+  const pts = [[0, 0]];
+  for (const [w, it] of o.anchors) { const at = wordT(o.key, w) - S.start; if (at > pts[pts.length - 1][0] && it > pts[pts.length - 1][1]) pts.push([at, it]); }
+  const illT = (u) => { for (let i = 1; i < pts.length; i++) if (u < pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (u - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0])); const l = pts[pts.length - 1]; return l[1] + (u - l[0]); };
+  const tSlam = S.start + .12; SLAMS.push(tSlam);
+  const tName = S.words.length > 3 ? S.words[3].t : S.start + .9; // after "Número cinco:" the name is read
+  const update = (u, t) => {
+    const sp = P(t, tSlam - .1, .28);
+    tf(num, { s: sp <= 0 ? 0 : lerp(2.8, 1, outCubic(sp)) * (1 + .03 * Math.sin(u * 6)), o: clamp(sp * 3), r: -4 * (1 - sp) });
+    const tp = pop(t, tName - .1, .45);
+    tf(title, { s: tp.s, o: tp.o });
+    const cp = pop(u, .25, .6);
+    tf(card, { s: cp.s * .8, o: cp.o, r: 1.5 * Math.sin(u * 1.3), y: -15 });
+    upd(illT(u));
+  };
+  return { key: o.key, start: S.start - .1, root, accent, origin: [540, 450], update, rank: o.rank };
+}
+
+/* ---------------- CTA ---------------- */
+function buildCta() {
+  const S = SEG.cta, accent = el('div', 'wipe', stage); accent.style.background = '#E63946';
+  const root = el('div', 'scene', stage); root.style.background = '#0E4D35';
+  const title = el('div', 'c-title abs', root, '¿Cuál vas<br>a <em>jugar</em>? <span class="emo">🎄</span>');
+  const r1 = el('div', 'c-row abs', root, '<span class="emo">💬</span>Comenta tu favorito'); r1.style.top = '640px';
+  const r2 = el('div', 'c-row abs', root, '<span class="emo">📲</span>Mándaselo a quien organiza la cena'); r2.style.top = '775px';
+  const list = el('div', 'c-list', root);
+  const pills = ORDER.slice().reverse().map(o => el('div', 'c-pill', list, `<i>${o.rank}</i>${GAMES[o.gi].name}`));
+  const tc = wordT('cta', 'Comenta'), tm = wordT('cta', 'mándale');
+  const update = (u, t) => {
+    tf(title, { ...pop(u, .15, .55), r: -1.5 * Math.sin(u * 2) });
+    tf(r1, { ...pop(t, tc - .05, .45), x: 6 * Math.sin(u * 4) * P(t, tc + .4, .2) });
+    tf(r2, pop(t, tm - .05, .45));
+    pills.forEach((p, i) => tf(p, pop(u, .5 + i * .1, .45)));
+  };
+  return { key: 'cta', start: S.start - .1, root, accent, origin: [540, 1500], update };
+}
+
+const SC = [buildHook(), buildIntro(), ...ORDER.map(buildGame), buildCta()];
+stage.appendChild(snow);
+
+/* ---------------- HUD: header + countdown progress ---------------- */
+stage.appendChild(hud);
+const hdr = el('div', 'hdr', hud, 'TOP 5 JUEGOS PARA <b>NAVIDAD</b> <span class="emo">🎄</span>');
+const prog = el('div', 'prog', hud); const dots = [5, 4, 3, 2, 1].map(n => el('i', '', prog, n));
+
+/* ---------------- captions (word by word) ---------------- */
+const cap = el('div', '', hud); cap.id = 'cap';
+const EMOJI = { navidad: '🎄', celular: '📱', video: '🔖', cincuenta: '🔥', peleas: '🥊', villancico: '🎶', canción: '🎵', punto: '✅', mentira: '🤥',
+  inventado: '🤫', dibujas: '✏️', letras: '🚫', segundos: '⏱️', hablar: '🤐', abuela: '👵', reno: '🦌', envuelto: '🎁', robas: '😈', veces: '3️⃣', comenta: '💬', cena: '🍽️' };
+const GROUPS = [];
+for (const s of TL.segs) {
+  const toks = s.text.split(/\s+/).filter(x => x.replace(/[^\p{L}\p{N}]/gu, '').length);
+  const same = toks.length === s.words.length;
+  let g = null; const used = new Set();
+  s.words.forEach((w, i) => {
+    const tok = same ? toks[i] : w.w;
+    const clean = tok.replace(/[^\p{L}\p{N}]/gu, '');
+    if (!g || g.words.length >= 3) { g = { words: [] }; GROUPS.push(g); }
+    const key = clean.toLowerCase(); const emo = EMOJI[key] && !used.has(key) ? EMOJI[key] : ''; if (emo) used.add(key);
+    g.words.push({ t: w.t, txt: clean, emo });
+    if (/[.,:;!?…]$/.test(tok)) g = null;
+  });
+  g = null;
+}
+GROUPS.forEach(g => { g.t0 = g.words[0].t; });
+GROUPS.forEach((g, i) => { const nx = GROUPS[i + 1]; const last = g.words[g.words.length - 1]; g.t1 = nx ? Math.min(nx.t0, last.t + 1.6) : last.t + 1.6; });
+let curG = -1, wEls = [];
+function renderCaptions(t) {
+  const gi = GROUPS.findIndex(g => t >= g.t0 - .04 && t < g.t1);
+  if (gi !== curG) {
+    cap.innerHTML = ''; wEls = [];
+    if (gi >= 0) GROUPS[gi].words.forEach(w => { const e = el('span', 'w', cap, w.txt + (w.emo ? `<span class="emo">${w.emo}</span>` : '')); wEls.push(e); });
+    curG = gi;
+  }
+  if (gi < 0) return;
+  const g = GROUPS[gi];
+  const gp = P(t, g.t0 - .04, .14);
+  tf(cap, { s: lerp(.82, 1, outBack(gp, 2)), o: clamp(gp * 3) });
+  g.words.forEach((w, k) => {
+    const nx = g.words[k + 1];
+    const on = t >= w.t - .02 && (!nx || t < nx.t - .02);
+    wEls[k].classList.toggle('on', on);
+    const p = P(t, w.t - .02, .12);
+    tf(wEls[k], { s: on ? 1 + .1 * Math.sin(Math.PI * p) + .04 : 1 });
+  });
+}
+
+/* ---------------- render ---------------- */
+window.renderAt = async (t) => {
+  const [sx, sy] = shake(t);
+  for (let i = 0; i < SC.length; i++) {
+    const s = SC[i], u = t - s.start, nx = SC[i + 1];
+    const vis = u >= 0 && !(nx && t > nx.start + .8);
+    s.root.style.display = vis ? 'block' : 'none';
+    if (s.accent) s.accent.style.display = vis ? 'block' : 'none';
+    if (!vis) continue;
+    if (s.accent) {
+      const [ox, oy] = s.origin;
+      const ra = inOutCubic(P(u, 0, .38)) * 2300, rb = inOutCubic(P(u, .09, .4)) * 2300;
+      s.accent.style.clipPath = `circle(${ra.toFixed(1)}px at ${ox}px ${oy}px)`;
+      s.root.style.clipPath = rb >= 2299 ? 'none' : `circle(${rb.toFixed(1)}px at ${ox}px ${oy}px)`;
+    }
+    s.root.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`;
+    s.update(u, t);
+  }
+  // HUD
+  const tI = SEG.intro.start, tG = SEG.g5.start, tC = SEG.cta.start;
+  const hp = pop(t, tI + .2, .5);
+  tf(hdr, { x: -hdr.offsetWidth / 2, s: hp.s, o: hp.o * (1 - P(t, tC - .2, .3)) });
+  const pp = P(t, tG - .1, .4), po = 1 - P(t, tC - .2, .3);
+  tf(prog, { x: -prog.offsetWidth / 2, y: (1 - outBack(pp)) * -40, o: pp * po });
+  const cur = SC.filter(s => s.rank && t >= s.start).pop();
+  dots.forEach((d, k) => { const r = 5 - k; d.className = cur && cur.rank === r ? 'on' : (cur && r > cur.rank ? 'done' : ''); tf(d, { s: cur && cur.rank === r ? 1.18 : 1 }); });
+  renderCaptions(t);
+  drawSnow(t, t < tI ? .6 : t >= tC ? .8 : (t < tG ? .5 : 0));
+};
+document.fonts.ready.then(async () => { await window.renderAt(0); window.__ready = true; });
+if (location.search.includes('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
