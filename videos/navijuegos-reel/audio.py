@@ -40,24 +40,54 @@ m.export(os.path.join(OUT, 'music.wav'), lufs=-14, tp=-1)
 
 # ---------------- sfx ----------------
 x = mg.Mix(duration=DUR, bpm=124); S = x.sfx
+# gancho
 S(sfx.boing(1.2), .05); S(sfx.pop('bubble'), W('hook', 'celular') + .05)
-S(sfx.stamp('rubber'), W('hook', 'guarda') + .1, gain=2)
+S(sfx.duang(1.1), W('hook', 'Perfecto') + .05, gain=-2)
+S(sfx.stamp('rubber'), W('hook', 'así') + .05, gain=2)
+# intro: página, sala, líder, tele
 S(sfx.transition(.6, 'whoosh_hit'), SEG['intro']['start'] + .2)
-S(sfx.sticker_slap(), W('intro', 'cincuenta') + .1, gain=2)
-for k in range(5): S(sfx.ding(['C6', 'E6', 'G6', 'C7', 'E7'][k]), W('intro', 'cinco') + .12 + k * .05, gain=-5)
-S(sfx.impact('punch'), W('intro', 'Ojo') + .05, gain=1); S(sfx.duang(1.0), W('intro', 'peleas'), gain=-3)
+S(sfx.sticker_slap(), W('intro', 'virales') + .05, gain=1)
+S(sfx.ui('notify'), W('intro', 'Abres') + .05)
+for k in range(7): S(sfx.pop('mouth', .9 + .07 * k), W('intro', 'Abres') + .15 + k * .07, gain=-10)
+S(sfx.ui('confirm'), W('intro', 'unes') + .1)
+S(sfx.shimmer_hit('E5'), W('intro', 'líder'), gain=-3)
+S(sfx.whoosh(.6, 'swoosh'), W('intro', 'Tip') - .1, gain=-3); S(sfx.ding('G6'), W('intro', 'tele') + .1, gain=-3)
+# secciones
+S(sfx.transition(.6, 'whoosh_hit'), SEG['secc']['start'] + .15)
+for w in ('celular', 'equipos', 'contra'): S(sfx.pop('cork', 1.0), W('secc', w) - .1, gain=-2)
+S(sfx.ding('C7'), W('secc', 'cinco'), gain=-4)
+S(sfx.impact('punch'), W('secc', 'número') + .05, gain=1); S(sfx.duang(1.0), W('secc', 'caos'), gain=-3)
 for key in ('g5', 'g4', 'g3', 'g2', 'g1'):
     st = SEG[key]['start']
     S(sfx.transition(.5, 'whoosh_hit'), st, gain=-1)
     S(sfx.text_hit('slam'), st + .12, gain=2)
-    S(sfx.pop('soft', 1.1), SEG[key]['words'][3]['t'], gain=-4)
-S(sfx.blip('E5', 'sine'), W('g5', 'tararea', 1), gain=-6); S(sfx.coin(), W('g5', 'punto') + .1)
-S(sfx.paper('flip'), W('g4', 'Cuentas') + .1, gain=-3); S(sfx.ui('error'), W('g4', 'ganas') + .1, gain=-1)
-S(sfx.pen('marker', 2.5), W('g3', 'dibujas'), gain=-5); S(sfx.pop('bubble'), W('g3', 'letras') + .1)
-S(sfx.tick('clock'), W('g3', 'segundos') + .1, gain=-3)
-S(sfx.boing(1.3), W('g2', 'Actúas'), gain=-2); S(sfx.rimshot_joke(), W('g2', 'precio') + .35, gain=-3)
-S(sfx.whoosh(.6, 'swish'), W('g1', 'robas') + .3, gain=-1); S(sfx.whoosh(.6, 'swish'), W('g1', 'tres') + .3, gain=-2)
-S(sfx.stamp('rubber'), W('g1', 'peleas') + .2, gain=2)
+# 5 timer
+for k in range(4): S(sfx.tick('clock'), W('g5', 'Arranca') + k * .5, gain=-6)
+S(sfx.ui('close'), W('g5', 'esconde'), gain=-3); S(sfx.click('hard'), W('g5', 'diez'), gain=2); S(sfx.chime(('C6', 'E6', 'G6', 'C7')), W('g5', 'cercano'), gain=-4)
+# 4 vasos
+for k in range(5): S(sfx.pop('soft', 1 + .1 * k), W('g4', 'esconde') - .25 + k * .1, gain=-8)
+S(sfx.paper('slide'), W('g4', 'esconde') + .3, gain=-5)
+S(sfx.ding('E6'), W('g4', 'cuántos') + .05, gain=-4); S(sfx.swish(.3), W('g4', 'cuántos') + .9, gain=-4)
+S(sfx.ding('G6'), W('g4', 'cuántos') + 1.25, gain=-4); S(sfx.swish(.3), W('g4', 'cuántos') + 1.65, gain=-4)
+S(sfx.coin(), W('g4', 'quién') + .05)
+# 3 minuto
+S(sfx.whoosh(1.2, 'air'), W('g3', 'elige') + .5, gain=-4); S(sfx.ding('C7'), W('g3', 'elige') + 1.3, gain=-3)
+for k in range(3): S(sfx.pop('mouth', 1 + .15 * k), W('g3', 'materiales') + k * .18, gain=-7)
+for k in range(10): S(sfx.pop('cork', .9 + .03 * k), W('g3', 'cronómetro') + .3 + k * .17, gain=-12)
+S(sfx.stamp('rubber'), W('g3', 'minuto', 1) + .15, gain=1)
+# 2 número en la frente
+for k in range(6): S(sfx.tick('hi'), W('g2', 'número', 1) - .2 + k * .07, gain=-10)
+S(sfx.ding('E6'), W('g2', 'secreto'), gain=-4); S(sfx.whoosh(.5, 'swish'), W('g2', 'frente', 1) - .3, gain=-4)
+S(sfx.pop('bubble'), W('g2', 'Preguntas'), gain=-3); S(sfx.ui('confirm'), W('g2', 'alcohol') + .3, gain=-2)
+S(sfx.stamp('rubber'), W('g2', 'adivine') + .15, gain=1)
+# 1 impostor
+for k in range(4): S(sfx.paper('flip'), W('g1', 'misma') - .1 + k * .1, gain=-6)
+S(sfx.sub_drop(), W('g1', 'menos') + .1, gain=-2); S(sfx.hud_alert(), W('g1', 'menos') + .15, gain=-6)
+for k in range(4): S(sfx.blip(['C6', 'E6', 'G6', 'C7'][k], 'tri'), W('g1', 'pista') - .1 + k * .22, gain=-8)
+for k in range(4): S(sfx.swish(.25), W('g1', 'votan') + .2 + k * .18, gain=-7)
+S(sfx.ui('error'), W('g1', 'salva') - .3, gain=-2); S(sfx.stamp('rubber'), W('g1', 'gana'), gain=2)
+S(sfx.impact('punch'), W('g1', 'peleas'), gain=0)
+# cta
 S(sfx.transition(.6, 'whoosh_hit'), SEG['cta']['start'])
 S(sfx.pop('mouth'), W('cta', 'Comenta')); S(sfx.magic(1.2, 'C'), W('cta', 'mándale'), gain=-3)
 x.export(os.path.join(OUT, 'sfx.wav'), lufs=-14, tp=-1)

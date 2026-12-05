@@ -3,14 +3,15 @@ import asyncio, json, os, ssl, subprocess, aiohttp, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
 VOICE, RATE, PITCH = os.environ.get('VOICE', 'es-MX-JorgeNeural'), '+20%', '+12Hz'
 SEGS = [
-  ('hook',  'Si en tu cena de Navidad todos terminan pegados al celular… guarda este video.'),
-  ('intro', 'Encontré una página con más de cincuenta juegos para la cena, y te traigo los cinco mejores. Ojo: el número uno causa peleas.'),
-  ('g5', 'Número cinco: Tararea el villancico. Alguien tararea una canción navideña sin decir ni una palabra. El primero que la adivina gana el punto.'),
-  ('g4', 'Número cuatro: Dos verdades y una mentira. Cuentas tres recuerdos navideños: dos son reales y uno es inventado. Si nadie descubre la mentira, ganas.'),
-  ('g3', 'Número tres: Dibuja la Navidad. Sacas una palabra secreta y la dibujas para tu equipo. Prohibido escribir letras, y tienen cuarenta y cinco segundos.'),
-  ('g2', 'Número dos: Mímica navideña. Actúas una película o un villancico sin hablar, y tu equipo tiene un minuto para adivinar. Ver a la abuela haciendo de reno no tiene precio.'),
-  ('g1', 'Y el número uno: El regalo ladrón. Cada uno trae un regalo envuelto. En tu turno, abres uno nuevo… o le robas el suyo a alguien, hasta tres veces por regalo. Y sí: aquí empiezan las peleas.'),
-  ('cta', '¿Cuál vas a jugar esta Navidad? Comenta tu favorito y mándale este video a quien organiza la cena.'),
+  ('hook',  '¿Todos pegados al celular en la cena de Navidad? Perfecto… porque así se juega esto.'),
+  ('intro', 'Encontré Navijuegos: una página con juegos virales de TikTok. Abres la página, te unes a la sala de tu familia y el líder elige el juego. Tip: proyéctalo en la tele.'),
+  ('secc',  'Hay juegos con celular, por equipos y todos contra todos. Estos son los cinco mejores, y el número uno es puro caos.'),
+  ('g5', 'Número cinco: Detén el timer. Arranca un cronómetro, a los tres segundos se esconde, y tienes que pararlo justo en diez. El más cercano gana.'),
+  ('g4', 'Número cuatro: Los vasos de colores. Alguien esconde los vasos en un orden secreto. Por turnos, acomodas los tuyos y solo te dicen cuántos tienes bien. ¡A ver quién lo descifra primero!'),
+  ('g3', 'Número tres: Minuto para ganar, por equipos. La página elige el reto, te dice qué materiales ocupas y pone el cronómetro. Tienen un minuto.'),
+  ('g2', 'Número dos: Número en la frente. A cada quien le sale un número secreto y se pone el celular en la frente. Preguntas como: si mi número fuera mi edad, ¿podría comprar alcohol? Gana quien adivine primero.'),
+  ('g1', 'Y el número uno: El impostor. A todos les sale la misma palabra secreta… menos a uno. Cada quien da una pista y votan desde el celular. Si el impostor se salva, gana. Y sí: aquí empiezan las peleas.'),
+  ('cta', '¿Cuál juegas primero? Comenta tu favorito y mándale este video a quien organiza la cena.'),
 ]
 GAP, LEAD, TAIL, SR = .22, .15, 2.2, 48000
 
