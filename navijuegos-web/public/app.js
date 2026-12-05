@@ -48,7 +48,12 @@ const leaderName = () => player(S.room.leaderId).name;
 const av = (p, size) => `<span class="av" style="background:${p.color}${size ? `;width:${size}px;height:${size}px` : ''}">${esc((p.name || '?')[0].toUpperCase())}</span>`;
 const pl = (p) => `<span class="pl ${p.online ? '' : 'off'}">${av(p)}${esc(p.name)}${p.pid === S.room.leaderId ? ' 👑' : ''}</span>`;
 const players = () => S.room.players.filter(p => !p.isTV);
-const roomLink = () => `${location.origin}/?sala=${S.room.code}`;
+// Si la página se abrió como localhost, los celulares no pueden usar esa dirección: se usa la IP de la compu en el Wi-Fi.
+const IS_LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname);
+let ORIGIN = location.origin;
+if (IS_LOCAL) fetch('/api/info').then(r => r.json()).then(i => { if (i.lan && i.lan[0]) { ORIGIN = i.lan[0]; render.last = ''; render(); } }).catch(() => {});
+const shownHost = () => ORIGIN.replace(/^https?:\/\//, '');
+const roomLink = () => `${ORIGIN}/?sala=${S.room.code}`;
 const qr = (text) => `/api/qr.svg?text=${encodeURIComponent(text)}`;
 const cupEl = (c, sm) => `<span class="cup ${sm ? 'sm' : ''} ${c ? '' : 'empty'}" style="background:${CUPHEX[c] || '#eee'}${c === 'blanco' ? ';box-shadow:inset 0 0 0 2px #D8CCB6,inset 0 -8px 0 rgba(0,0,0,.08)' : ''}"></span>`;
 const fmt = (ms) => (ms / 1000).toFixed(2);
@@ -117,7 +122,7 @@ function lobby() {
   return `<div class="card"><h2>Sala de ${esc(leaderName())} · ${ps.filter(p => p.online).length} 👥</h2><div class="players">${ps.map(pl).join('')}</div>
     <div class="invite" style="margin-top:14px"><img src="${qr(roomLink())}" alt="QR para unirse"><div><b>Invita a los demás</b><p class="muted" style="font-size:14px;margin-top:4px">Que escaneen el QR o abran la página en el mismo Wi-Fi. Código: <b>${S.room.code}</b></p>
     <button class="btn small ghost" data-a="share">Compartir enlace</button></div></div></div>
-  <div class="tvtip"><span class="e">📺</span><div>Proyéctalo en la tele: abre <b>${esc(location.host)}/tv</b> en la tele o compu y escribe <b>${S.room.code}</b>.</div></div>
+  <div class="tvtip"><span class="e">📺</span><div>Proyéctalo en la tele: abre <b>${esc(shownHost())}/tv</b> en la tele o compu y escribe <b>${S.room.code}</b>.</div></div>
   ${isLeader() ? `<div class="sec-title" style="margin-top:22px">👑 Tú eres el líder: elige el juego</div>${catalog(true)}`
     : `<div class="card center"><div class="status">Esperando a que ${esc(leaderName())} elija el juego… ⏳</div></div>${catalog(false)}`}`;
 }
@@ -236,7 +241,7 @@ function tvView() {
     <div class="row" style="margin-top:14px"><input class="field" id="tvcode" maxlength="4" placeholder="CÓDIGO" style="text-transform:uppercase;letter-spacing:8px;text-align:center;height:80px;font-size:40px"><button class="btn red" data-a="tvjoin" style="margin-top:0;min-height:80px">Conectar</button></div></div></div>`;
   const g = S.room.game, ps = players();
   if (!g) return `<div class="wrap"><div class="top"><div class="logo" style="font-size:44px"><span class="orn" style="width:44px;height:44px"></span>Navijuegos</div></div>
-    <div class="grid2"><div class="card center"><h2>¡Únete a la sala!</h2><img src="${qr(roomLink())}" style="width:340px;height:340px;margin:16px auto;display:block"><div class="muted">Escanea el QR o entra a <b>${esc(location.host)}</b> y escribe</div><div class="bigcode">${S.room.code}</div></div>
+    <div class="grid2"><div class="card center"><h2>¡Únete a la sala!</h2><img src="${qr(roomLink())}" style="width:340px;height:340px;margin:16px auto;display:block"><div class="muted">Escanea el QR o entra a <b>${esc(shownHost())}</b> y escribe</div><div class="bigcode">${S.room.code}</div></div>
     <div class="card"><h2>👥 ${ps.filter(p => p.online).length} jugadores</h2><div class="players">${ps.map(pl).join('')}</div><p class="status" style="margin-top:24px">👑 ${esc(leaderName())} está eligiendo el juego…</p></div></div></div>`;
   return `<div class="wrap"><div class="top"><div class="logo" style="font-size:30px"><span class="orn"></span>Navijuegos</div><span class="code" style="font-size:28px">${S.room.code}</span></div>${gameHead(g.id)}${TV[g.id](g)}</div>`;
 }

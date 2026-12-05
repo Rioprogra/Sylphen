@@ -7,6 +7,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const DATA = require('./public/data.js');
@@ -29,8 +30,17 @@ function clientIp(req) {
   return ip.replace(/^::ffff:/, '');
 }
 const isPrivate = (ip) => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|::1$|fe80:|fc|fd)/i.test(ip);
+// IPs de esta compu en la red local, la del Wi-Fi primero (se descartan adaptadores virtuales, VPN, WSL, etc.)
+function lanIps() {
+  return Object.entries(os.networkInterfaces())
+    .flatMap(([name, list]) => (list || []).filter(i => i.family === 'IPv4' && !i.internal).map(i => ({ name, ip: i.address })))
+    .map(x => ({ ...x, score: (/wi-?fi|wlan|wireless|inal[aá]mbrica|^en0$/i.test(x.name) ? 4 : 0) + (/^eth|ethernet|^en\d|local/i.test(x.name) ? 2 : 0)
+      + (isPrivate(x.ip) ? 1 : 0) - (/vethernet|virtual|vbox|vmware|docker|wsl|hyper-?v|tailscale|zerotier|utun|tun|tap|bridge|br-/i.test(x.name) || x.ip.startsWith('192.168.56.') ? 10 : 0) }))
+    .sort((a, b) => b.score - a.score).map(x => x.ip);
+}
 const netKey = (ip) => {
-  if (ip === '::1' || ip.startsWith('127.')) return 'loopback';
+  // quien abre la página en esta misma compu (localhost) cuenta como parte de su Wi-Fi
+  if (ip === '::1' || ip.startsWith('127.')) { const lan = lanIps()[0]; return lan ? netKey(lan) : 'loopback'; }
   if (isPrivate(ip) && ip.includes('.')) return 'lan:' + ip.split('.').slice(0, 3).join('.');
   return 'ip:' + ip;
 };
@@ -226,6 +236,10 @@ const server = http.createServer(async (req, res) => {
     const svg = await QRCode.toString(text || 'navijuegos', { type: 'svg', margin: 1, color: { dark: '#151433', light: '#FFFFFF' } });
     res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=3600' }); return res.end(svg);
   }
+  if (u.pathname === '/api/info') { // direcciones para que los celulares entren cuando la página se abrió como localhost
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ lan: lanIps().map(ip => `http://${ip}${PORT === 80 ? '' : ':' + PORT}`) }));
+  }
   if (u.pathname === '/healthz') { res.writeHead(200); return res.end('ok'); }
   let file = path.normalize(path.join(PUB, decodeURIComponent(u.pathname)));
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end(); }
@@ -275,7 +289,8 @@ setInterval(() => {
 }, 20000);
 
 server.listen(PORT, () => {
-  const ips = Object.values(require('os').networkInterfaces()).flat().filter(i => i && i.family === 'IPv4' && !i.internal).map(i => i.address);
+  const ips = lanIps();
   console.log(`Navijuegos listo en http://localhost:${PORT}`);
-  ips.forEach(ip => console.log(`  En tu Wi-Fi: http://${ip}:${PORT}`));
+  if (ips[0]) console.log(`\n  Para los celulares (mismo Wi-Fi): http://${ips[0]}:${PORT}\n`);
+  ips.slice(1).forEach(ip => console.log(`  Otra dirección de esta compu: http://${ip}:${PORT}`));
 });
