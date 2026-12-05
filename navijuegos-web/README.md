@@ -23,6 +23,10 @@ Además hay **6 juegos sin celular** (Minuto para Ganar, Mímica Navideña, Rele
 
 ## Correrla en tu casa (mismo Wi-Fi)
 
+**La forma fácil:** instala [Node.js](https://nodejs.org) (botón LTS) y luego abre **`INICIAR.bat`** (Windows) o **`INICIAR.command`** (Mac). Se abre la página sola y la ventana muestra la dirección para los celulares (`En tu Wi-Fi: http://…`). No cierres esa ventana mientras juegan.
+
+**Desde la terminal:**
+
 Necesitas [Node.js](https://nodejs.org) 18 o más nuevo.
 
 ```bash
