@@ -1,17 +1,17 @@
 # Narración (voz neuronal es-MX con edge-tts) + tiempos por palabra -> out/voice.wav y timeline.js
 import asyncio, json, os, ssl, subprocess, aiohttp, numpy as np, soundfile as sf, edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
-VOICE, RATE, PITCH = os.environ.get('VOICE', 'es-MX-JorgeNeural'), '+20%', '+12Hz'
+VOICE, RATE, PITCH = os.environ.get('VOICE', 'es-MX-JorgeNeural'), '+27%', '+12Hz'
 SEGS = [
   ('hook',  '¿Todos pegados al celular en la cena de Navidad? Perfecto… porque así se juega esto.'),
-  ('intro', 'Encontré Navijuegos: una página con juegos virales de TikTok. Abres la página, te unes a la sala de tu familia y el líder elige el juego. Tip: proyéctalo en la tele.'),
+  ('intro', 'Te presento Navijuegos: una página gratis con juegos virales para la cena. No descargas nada: abres el link, te unes a la sala de tu familia y el líder elige el juego. Tip: proyéctalo en la tele.'),
   ('secc',  'Hay juegos con celular, por equipos y todos contra todos. Estos son los cinco mejores, y el número uno es puro caos.'),
   ('g5', 'Número cinco: Detén el timer. Arranca un cronómetro, a los tres segundos se esconde, y tienes que pararlo justo en diez. El más cercano gana.'),
   ('g4', 'Número cuatro: Los vasos de colores. Alguien esconde los vasos en un orden secreto. Por turnos, acomodas los tuyos y solo te dicen cuántos tienes bien. ¡A ver quién lo descifra primero!'),
-  ('g3', 'Número tres: Minuto para ganar, por equipos. La página elige el reto, te dice qué materiales ocupas y pone el cronómetro. Tienen un minuto.'),
+  ('g3', 'Número tres: La encuesta navideña, por equipos. Preguntas de Navidad con las respuestas más populares. Algo que se pone en el árbol… ¡Esferas! Y si fallan tres veces, el otro equipo les roba los puntos.'),
   ('g2', 'Número dos: Número en la frente. A cada quien le sale un número secreto y se pone el celular en la frente. Preguntas como: si mi número fuera mi edad, ¿podría comprar alcohol? Gana quien adivine primero.'),
   ('g1', 'Y el número uno: El impostor. A todos les sale la misma palabra secreta… menos a uno. Cada quien da una pista y votan desde el celular. Si el impostor se salva, gana. Y sí: aquí empiezan las peleas.'),
-  ('cta', '¿Cuál juegas primero? Comenta tu favorito y mándale este video a quien organiza la cena.'),
+  ('cta', 'Se llama Navijuegos y el link está en mi perfil. Es gratis y sin descargar nada. Guarda este video y mándaselo a quien organiza la cena.'),
 ]
 GAP, LEAD, TAIL, SR = .22, .15, 2.2, 48000
 

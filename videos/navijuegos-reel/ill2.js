@@ -109,37 +109,48 @@ ILL2.vasos = (svg, T) => {
 };
 
 /* ---------- Minuto para Ganar (equipos) ---------- */
-ILL2.minuto = (svg, T) => {
-  const SL = [['Vasos', C.gold], ['Galleta', C.coral], ['Popote', C.mint], ['Globo', '#8E7CC3'], ['Aro', C.blue], ['Dulces', '#FF8A3D']];
-  const wheel = sv('g', {}, svg);
-  const cx = 220, cy = 270, R = 165;
-  SL.forEach(([n, c], i) => {
-    const a0 = (i / 6) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / 6) * 2 * Math.PI - Math.PI / 2;
-    sv('path', { d: `M${cx} ${cy} L${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}Z`, fill: c, stroke: '#fff', 'stroke-width': 5 }, wheel);
-    const am = (a0 + a1) / 2, t = txt(wheel, cx + R * .62 * Math.cos(am), cy + R * .62 * Math.sin(am) + 9, n, 26, C.ink, 900);
-    t.setAttribute('transform', `rotate(${am * 180 / Math.PI + 90} ${cx + R * .62 * Math.cos(am)} ${cy + R * .62 * Math.sin(am)})`);
+ILL2.encuesta = (svg, T) => {
+  // tablero tipo encuesta: pregunta, 6 respuestas ocultas, ✗✗✗ y marcador de equipos
+  const NAVY = '#2F43A8';
+  const q = sv('g', {}, svg);
+  sv('rect', { x: 30, y: 30, width: 700, height: 126, rx: 28, fill: '#fff' }, q);
+  txt(q, 380, 84, 'ALGO QUE SE PONE', 40, C.ink); txt(q, 380, 132, 'EN EL ÁRBOL 🎄', 40, C.ink);
+  const ANS = [['Esferas', 34], ['Luces', 25], ['Estrella', 16], ['Escarcha', 9], ['Moños', 6], ['Bastones', 4]];
+  const bars = ANS.map(([name, pts], i) => {
+    const y = 178 + i * 86, g = sv('g', {}, svg);
+    const hid = sv('g', {}, g); sv('rect', { x: 30, y, width: 700, height: 74, rx: 18, fill: NAVY }, hid);
+    sv('circle', { cx: 380, cy: y + 37, r: 25, fill: C.gold }, hid); txt(hid, 380, y + 49, String(i + 1), 32, C.ink);
+    const rev = sv('g', {}, g); sv('rect', { x: 30, y, width: 700, height: 74, rx: 18, fill: '#fff' }, rev);
+    sv('circle', { cx: 74, cy: y + 37, r: 25, fill: C.gold }, rev); txt(rev, 74, y + 49, String(i + 1), 32, C.ink);
+    txt(rev, 116, y + 52, name, 42, C.ink, 900, 'start');
+    sv('rect', { x: 600, y: y + 11, width: 112, height: 52, rx: 14, fill: C.ink }, rev); txt(rev, 656, y + 50, String(pts), 38, C.gold);
+    return { g, hid, rev, y };
   });
-  sv('circle', { cx, cy, r: 26, fill: '#fff' }, wheel);
-  const ptr = sv('path', { d: `M${cx - 22} ${cy - R - 26} L${cx + 22} ${cy - R - 26} L${cx} ${cy - R + 10}Z`, fill: C.ink }, svg);
-  const chal = sv('g', {}, svg);
-  sv('rect', { x: 410, y: 110, width: 320, height: 110, rx: 26, fill: C.ink }, chal);
-  txt(chal, 570, 156, 'RETO:', 28, C.gold, 900); txt(chal, 570, 198, 'Torre de vasos', 36, '#fff', 900);
-  const mats = [['10 vasos', 260], ['1 mesa', 330], ['¡Sin tirar!', 400]].map(([s, y]) => { const g = sv('g', {}, svg); sv('rect', { x: 440, y: y - 48, width: 260, height: 60, rx: 30, fill: '#fff' }, g); txt(g, 570, y - 6, s, 30, C.ink, 800); return { g, y }; });
-  const rg = ring(svg, 620, 560, 62, C.red, 60);
-  const cups = [];
-  [[4, 760], [3, 650], [2, 540], [1, 430]].forEach(([n, y], row) => { for (let k = 0; k < n; k++) cups.push({ g: cup(svg, [CUPC.r, CUPC.b, CUPC.y, CUPC.g][row]), x: 230 - (n - 1) * 50 + k * 100, y }); });
-  const score = sv('g', {}, svg);
-  sv('rect', { x: 40, y: 30, width: 680, height: 0, fill: 'none' }, score);
-  const tE = T('elige'), tM = T('materiales'), tC = T('cronómetro'), tMin = T('minuto', 1);
-  const pts = stamp(svg, 230, 600, '¡+1 PUNTO!', '#22B573', -7);
+  const xs = [0, 1, 2].map(k => { const g = sv('g', {}, svg); const x = 190 + k * 190;
+    sv('rect', { x: x - 72, y: 330, width: 144, height: 144, rx: 26, fill: C.red, stroke: '#fff', 'stroke-width': 8 }, g);
+    sv('path', { d: `M${x - 34} 368 L${x + 34} 436 M${x + 34} 368 L${x - 34} 436`, stroke: '#fff', 'stroke-width': 22, 'stroke-linecap': 'round' }, g); return { g, x }; });
+  const teams = [['Los Renos Locos', 40], ['Los Ponches', 390]].map(([n, x]) => { const g = sv('g', {}, svg);
+    const box = sv('rect', { x, y: 704, width: 330, height: 92, rx: 22, fill: '#fff', stroke: C.gold, 'stroke-width': 0 }, g);
+    txt(g, x + 22, 742, n, 28, C.ink, 900, 'start'); const sc = txt(g, x + 22, 784, '0', 38, C.ink, 900, 'start'); return { g, box, sc, x }; });
+  const robo = stamp(svg, 555, 640, '¡ROBAN!', C.red, -8);
+  const tP = T('Preguntas'), tR = T('respuestas'), tE = T('Esferas'), tF = T('fallan'), tO = T('otro'), tRb = T('roba');
+  const revAt = [tE, tE + .55, tE + .95, 1e9, 1e9, 1e9];
   return (u) => {
-    stf(wheel, { cx, cy, ...pop(u, .3), r: u < tE ? 4 * Math.sin(u * 2) : 4 * Math.sin(tE * 2) + 1260 * outCubic(P(u, tE, 1.3)) });
-    stf(ptr, { cx, cy: cy - R, ...pop(u, .4) });
-    stf(chal, { cx: 570, cy: 165, ...pop(u, tE + 1.2, .45) });
-    mats.forEach((m, i) => stf(m.g, { cx: 570, cy: m.y - 18, ...pop(u, tM - .1 + i * .18, .4) }));
-    stf(rg.g, { cx: 620, cy: 560, ...pop(u, tC - .1) }); rg.set(clamp(60 - Math.max(0, u - tC) * 9, 0, 60));
-    cups.forEach((c, i) => { const p = P(u, tC + .2 + i * .17, .3); stf(c.g, { cx: 0, cy: 0, x: c.x, y: c.y - (1 - outBack(p)) * 160, o: p > 0 ? 1 : 0 }); });
-    pts.set(pop(u, tMin + .1, .45));
+    stf(q, { cx: 380, cy: 93, ...pop(u, Math.min(.55, tP - .15), .45) });
+    bars.forEach((b, i) => {
+      const e = pop(u, Math.min(.7, tR - .2) + i * .08, .35), glow = Math.max(0, Math.sin(Math.PI * P(u, tR + i * .06, .35)));
+      e.s *= 1 + .06 * glow; const p = P(u, revAt[i], .3);
+      stf(b.g, { cx: 380, cy: b.y + 37, ...e });
+      stf(b.hid, { cx: 380, cy: b.y + 37, sy: p < .5 ? 1 - 2 * p : 0, o: p < .5 ? 1 : 0 });
+      stf(b.rev, { cx: 380, cy: b.y + 37, sy: p < .5 ? 0 : 2 * p - 1, o: p < .5 ? 0 : 1 });
+    });
+    xs.forEach((x, k) => { const pp = pop(u, tF + k * .28, .3); stf(x.g, { cx: x.x, cy: 402, s: pp.s * (1 - P(u, tRb + .6, .3)), o: pp.o, r: (k - 1) * 6 }); });
+    const tp = rise(u, tO - .2, .45, 90);
+    teams.forEach((t, k) => { stf(t.g, { cx: 0, cy: 0, y: tp.y, o: tp.o }); });
+    const steal = P(u, tRb, .9);
+    teams[1].sc.textContent = String(Math.round(75 * outCubic(steal)));
+    teams[1].box.setAttribute('stroke-width', steal > 0 ? 8 : 0);
+    robo.set(pop(u, tRb + .05, .45));
   };
 };
 

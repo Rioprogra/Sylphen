@@ -89,6 +89,10 @@
   .gtag{position:absolute;left:540px;top:720px;background:#151433;color:#fff;border-radius:30px;padding:10px 24px;font:900 32px 'Inter Display';white-space:nowrap}
   .gtag .emo{margin-right:8px}
 
+  .pscr.shot{padding:0;display:block}
+  .pscr.shot img,.tvs.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+  .tvs.shot{padding:0;background:#0E4D35;overflow:hidden}
+  .urlbar{position:absolute;left:0;right:0;top:0;height:0}
   /* game */
   .num{position:absolute;left:0;width:1080px;top:385px;text-align:center;font:900 230px/1 'Inter Display';letter-spacing:-10px;color:#151433}
   .num span{color:#fff;-webkit-text-stroke:14px #151433;paint-order:stroke fill}
@@ -103,6 +107,15 @@
   .c-row{position:absolute;left:110px;width:860px;height:118px;border-radius:30px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 30px;
     font:800 40px/1.1 'Inter Display';letter-spacing:-1px;color:#151433;box-shadow:0 9px 0 rgba(0,0,0,.25)}
   .c-row .emo{font-size:60px}
+  .c-brand{position:absolute;left:540px;top:200px;display:flex;align-items:center;gap:16px;background:#FFF6E9;border-radius:50px;padding:14px 34px 14px 20px;
+    font:900 56px 'Inter Display';letter-spacing:-2px;color:#0E4D35;white-space:nowrap;box-shadow:0 9px 0 rgba(0,0,0,.25)}
+  .c-brand .orn{width:52px;height:52px;border-radius:50%;background:#E63946;position:relative}
+  .c-brand .orn:before{content:'';position:absolute;left:18px;top:-10px;width:16px;height:12px;border-radius:3px;background:#FFC62B}
+  .c-phone{position:absolute;left:70px;top:640px;width:440px;height:760px;border-radius:56px;background:#151433;padding:16px;box-shadow:0 16px 0 rgba(0,0,0,.28)}
+  .c-phone img{width:100%;height:100%;border-radius:42px;object-fit:cover;object-position:50% 0;display:block}
+  .c-side{position:absolute;left:560px;width:460px;border-radius:30px;background:#fff;padding:22px 26px;font:800 40px/1.08 'Inter Display';letter-spacing:-1px;color:#151433;box-shadow:0 9px 0 rgba(0,0,0,.25)}
+  .c-side .emo{display:block;font-size:64px;margin-bottom:6px}
+  .c-arrow{position:absolute;left:770px;top:110px;font-size:110px}
   .c-list{position:absolute;left:150px;top:900px;width:780px;display:flex;flex-direction:column;gap:12px}
   .c-pill{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.12);color:#fff;border-radius:40px;padding:10px 26px 10px 10px;
     font:800 36px 'Inter Display';letter-spacing:-.5px}
@@ -185,26 +198,23 @@ function buildHook() {
 function buildIntro() {
   const S = SEG.intro, root = el('div', 'scene', stage); root.style.background = '#0E4D35';
   const accent = el('div', 'wipe', stage); stage.insertBefore(accent, root); accent.style.background = '#FFC62B';
-  const tv = el('div', 'tv abs', root, '<div class="tvs"><div class="slogo"><span class="orn"></span>Navijuegos</div><div class="tvroom">Sala de Rio · 8 jugadores</div><div class="tvav"></div></div><div class="tvleg"></div>');
-  const tvav = tv.querySelector('.tvav'); for (let i = 0; i < 8; i++) { const a = el('i', '', tvav); a.style.background = ['#E63946', '#3D5AFE', '#FFC62B', '#22B573', '#8E7CC3', '#FF8A3D', '#2EE6A8', '#C2185B'][i]; }
+  // capturas reales de la página (ver capturas.cjs)
+  const tv = el('div', 'tv abs', root, '<div class="tvs shot"><img src="shots/tele.png"></div><div class="tvleg"></div>');
   const phone = el('div', 'phone abs', root);
-  const scr = el('div', 'pscr', phone);
-  el('div', 'slogo', scr, '<span class="orn"></span>Navijuegos');
-  el('div', 'ptag', scr, 'Juegos virales para la cena');
-  const tiles = [['🕵️', 'El Impostor', '#2B1B4A'], ['⏱️', 'Detén el Timer', '#3D5AFE'], ['🤳', 'Número en la Frente', '#FF8A3D'], ['🥤', 'Vasos de Colores', '#7B4FD6'], ['🏆', 'Minuto para Ganar', '#E63946']]
-    .map(([e, n, c]) => { const d = el('div', 'ptile', scr, `<span class="emo">${e}</span>${n}`); d.style.background = c; return d; });
+  const scr = el('div', 'pscr shot', phone, '<img src="shots/home.png">');
+  const sala = el('img', 'abs', scr); sala.src = 'shots/sala.png'; Object.assign(sala.style, { left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0' });
   const modal = el('div', 'pmodal abs', phone, '<div class="mq">¿Quieres unirte a la sesión de <b>Rio</b>?</div><div class="mav"></div><div class="mn"><span class="cnt">7</span> personas en tu Wi-Fi</div><div class="mbtn">UNIRME</div>');
   const mav = modal.querySelector('.mav'), cnt = modal.querySelector('.cnt'), mbtn = modal.querySelector('.mbtn');
   const avs = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = el('i', '', mav); a.style.background = ['#E63946', '#3D5AFE', '#FFC62B', '#22B573', '#8E7CC3', '#FF8A3D', '#2EE6A8', '#C2185B'][i]; return a; });
   const leader = el('div', 'lead abs', phone, '<span class="emo">👑</span> El líder eligió: <b>EL IMPOSTOR</b>');
-  const vir = el('div', 'sticker abs', root, '<b class="emo" style="font-size:96px;letter-spacing:0">🔥</b><span>VIRALES DE TIKTOK</span>');
+  const vir = el('div', 'sticker abs', root, '<b style="font-size:70px;letter-spacing:-3px">GRATIS</b><span style="font-size:29px;margin-top:8px">SIN DESCARGAR</span><span style="font-size:29px">NADA</span>');
   const tip = el('div', 'warn abs', root, '<span class="emo">📺</span> PROYÉCTALO EN LA TELE');
-  const tV = wordT('intro', 'virales'), tA = wordT('intro', 'Abres'), tU = wordT('intro', 'unes'), tL = wordT('intro', 'líder'), tT = wordT('intro', 'Tip');
+  const tV = wordT('intro', 'gratis'), tA = wordT('intro', 'abres'), tU = wordT('intro', 'unes'), tL = wordT('intro', 'líder'), tT = wordT('intro', 'Tip');
   const update = (u, t) => {
     const p = pop(u, .1, .6), toTV = inOutCubic(P(t, tT - .2, .6));
     tf(phone, { s: p.s * lerp(1, .78, toTV), o: p.o, x: lerp(0, -170, toTV), y: lerp(0, 170, toTV) + -8 * Math.sin(u * 1.5), r: lerp(0, -4, toTV) });
-    tiles.forEach((d, i) => tf(d, pop(u, .35 + i * .08, .4)));
-    tf(vir, { ...pop(t, tV - .05, .5), r: -10 + 4 * Math.sin(u * 3), o: pop(t, tV - .05).o * (1 - P(t, tA, .3)) });
+    sala.style.opacity = P(t, tL - .3, .25).toFixed(3);
+    tf(vir, { ...pop(t, tV - .05, .5), r: -10 + 4 * Math.sin(u * 3), o: pop(t, tV - .05).o * (1 - P(t, tA - .3, .3)) });
     const mp = pop(t, tA - .05, .45);
     tf(modal, { s: mp.s * (1 - P(t, tL - .3, .25)), o: mp.o });
     avs.forEach((a, i) => { const ap = i < 7 ? pop(t, tA + .1 + i * .07, .35) : pop(t, tU + .15, .5); tf(a, ap); });
@@ -221,7 +231,7 @@ function buildIntro() {
 function buildSecc() {
   const S = SEG.secc, accent = el('div', 'wipe', stage); accent.style.background = '#E63946';
   const root = el('div', 'scene', stage); root.style.background = '#151433';
-  const rows = [['📱', 'CON CELULAR', 'Cada quien con su celular', '#3D5AFE', 'celular'], ['🏆', 'POR EQUIPOS', 'Retos con materiales y timer', '#E63946', 'equipos'], ['🔥', 'TODOS CONTRA TODOS', 'Uno contra el resto', '#FFC62B', 'contra']]
+  const rows = [['📱', 'CON CELULAR', 'Cada quien con su celular', '#3D5AFE', 'celular'], ['🏆', 'POR EQUIPOS', 'Dos equipos, un ganador', '#E63946', 'equipos'], ['🔥', 'TODOS CONTRA TODOS', 'Uno contra el resto', '#FFC62B', 'contra']]
     .map(([e, n, d, c, w], i) => { const r = el('div', 'sec abs', root, `<span class="emo">${e}</span><div><b>${n}</b><small>${d}</small></div>`); r.style.background = c; r.style.top = (430 + i * 230) + 'px'; if (c === '#FFC62B') r.style.color = '#151433'; return { r, t: wordT('secc', w) }; });
   const top = el('div', 'sticker abs', root, '<b>TOP</b><span style="font-size:90px;line-height:.9">5</span>'); top.style.left = '700px'; top.style.top = '1100px';
   const warn = el('div', 'warn abs', root, '<span class="emo">⚠️</span> EL #1 ES PURO CAOS <span class="emo">🔥</span>'); warn.style.top = '1140px';
@@ -241,7 +251,7 @@ function buildSecc() {
 const ORDER = [
   { rank: 5, key: 'g5', name: 'Detén el Timer', tag: '📱 CON CELULAR', color: '#3D5AFE', bg: '#C9D3FF', ill: ILL2.timer, titleWord: 'Detén' },
   { rank: 4, key: 'g4', name: 'Los Vasos de Colores', tag: '🔥 TODOS CONTRA TODOS', color: '#7B4FD6', bg: '#E4D9FF', ill: ILL2.vasos, titleWord: 'Los' },
-  { rank: 3, key: 'g3', name: 'Minuto para Ganar', tag: '🏆 POR EQUIPOS', color: '#FFC62B', bg: '#FFE9A8', ill: ILL2.minuto, titleWord: 'Minuto' },
+  { rank: 3, key: 'g3', name: 'La Encuesta Navideña', tag: '🏆 POR EQUIPOS', color: '#1B2A6B', bg: '#FFE9A8', ill: ILL2.encuesta, titleWord: 'La' },
   { rank: 2, key: 'g2', name: 'Número en la Frente', tag: '📱 CON CELULAR', color: '#FF8A3D', bg: '#FFE1C6', ill: ILL2.frente, titleWord: 'Número', titleNth: 2 },
   { rank: 1, key: 'g1', name: 'El Impostor', tag: '📱 CON CELULAR', color: '#2B1B4A', bg: '#FFD0D6', ill: ILL2.impostor, titleWord: 'El' },
 ];
@@ -275,17 +285,22 @@ function buildGame(o) {
 function buildCta() {
   const S = SEG.cta, accent = el('div', 'wipe', stage); accent.style.background = '#E63946';
   const root = el('div', 'scene', stage); root.style.background = '#0E4D35';
-  const title = el('div', 'c-title abs', root, '¿Cuál vas<br>a <em>jugar</em>? <span class="emo">🎄</span>');
-  const r1 = el('div', 'c-row abs', root, '<span class="emo">💬</span>Comenta tu favorito'); r1.style.top = '640px';
-  const r2 = el('div', 'c-row abs', root, '<span class="emo">📲</span>Mándaselo a quien organiza la cena'); r2.style.top = '775px';
-  const list = el('div', 'c-list', root);
-  const pills = ORDER.slice().reverse().map(o => el('div', 'c-pill', list, `<i>${o.rank}</i>${o.name}`));
-  const tc = wordT('cta', 'Comenta'), tm = wordT('cta', 'mándale');
+  const brand = el('div', 'c-brand abs', root, '<span class="orn"></span>Navijuegos');
+  const title = el('div', 'c-title abs', root, 'LINK EN<br>MI <em>PERFIL</em> <span class="emo">👆</span>'); title.style.top = '345px';
+  const phone = el('div', 'c-phone abs', root, '<img src="shots/sala.png">');
+  const s1 = el('div', 'c-side abs', root, '<span class="emo">🎁</span>Gratis y sin descargar nada'); s1.style.top = '660px';
+  const s2 = el('div', 'c-side abs', root, '<span class="emo">🔖</span>Guarda este video'); s2.style.top = '920px';
+  const s3 = el('div', 'c-side abs', root, '<span class="emo">📲</span>Mándaselo a quien organiza la cena'); s3.style.top = '1130px';
+  const tl = wordT('cta', 'link'), tp = wordT('cta', 'perfil'), tg = wordT('cta', 'gratis'), tG = wordT('cta', 'Guarda'), tm = wordT('cta', 'mándaselo');
   const update = (u, t) => {
-    tf(title, { ...pop(u, .15, .55), r: -1.5 * Math.sin(u * 2) });
-    tf(r1, { ...pop(t, tc - .05, .45), x: 6 * Math.sin(u * 4) * P(t, tc + .4, .2) });
-    tf(r2, pop(t, tm - .05, .45));
-    pills.forEach((p, i) => tf(p, pop(u, .5 + i * .1, .45)));
+    const bm = inOutCubic(P(t, tl - .35, .45)), bp = pop(u, .12, .5);
+    tf(brand, { x: -brand.offsetWidth / 2, y: lerp(330, 0, bm), s: bp.s * lerp(1.75, 1, bm), o: bp.o, r: -2 });
+    const tt = pop(t, tl - .1, .5);
+    tf(title, { s: tt.s * (1 + .04 * Math.sin(u * 6) * P(t, tp, .2)), o: tt.o, y: -10 * Math.abs(Math.sin(u * 4)) * P(t, tp, .2) });
+    tf(phone, { ...pop(u, .45, .55), r: -4 + 1.5 * Math.sin(u * 1.6) });
+    tf(s1, { ...pop(t, tg - .05, .45), r: 1.5 });
+    tf(s2, { ...pop(t, tG - .05, .45), r: -1.5 });
+    tf(s3, { ...pop(t, tm - .05, .45), r: 1 });
   };
   return { key: 'cta', start: S.start - .1, root, accent, origin: [540, 1500], update };
 }
@@ -302,7 +317,8 @@ const prog = el('div', 'prog', hud); const dots = [5, 4, 3, 2, 1].map(n => el('i
 const cap = el('div', '', hud); cap.id = 'cap';
 const EMOJI = { celular: '📱', navidad: '🎄', tiktok: '🔥', familia: '👨‍👩‍👧', líder: '👑', tele: '📺', caos: '🔥', timer: '⏱️', diez: '🎯', cercano: '🏆',
   vasos: '🥤', secreto: '🤫', bien: '✅', equipos: '🏆', materiales: '🧰', minuto: '⏱️', frente: '🤳', alcohol: '🍷', impostor: '🕵️', pista: '💬', votan: '🗳️',
-  peleas: '🥊', comenta: '💬', cena: '🍽️', mejores: '⭐' };
+  peleas: '🥊', comenta: '💬', cena: '🍽️', mejores: '⭐', encuesta: '📋', esferas: '🎄', fallan: '❌', roba: '🦹', link: '🔗', perfil: '👆',
+  gratis: '🎁', guarda: '🔖', navijuegos: '🎄' };
 const GROUPS = [];
 for (const s of TL.segs) {
   const toks = s.text.split(/\s+/).filter(x => x.replace(/[^\p{L}\p{N}]/gu, '').length);
@@ -370,7 +386,7 @@ window.renderAt = async (t) => {
   renderCaptions(t);
   drawSnow(t, t < tI ? .6 : t >= tC ? .8 : (t < tG ? .5 : 0));
 };
-document.fonts.ready.then(async () => { await window.renderAt(0); window.__ready = true; });
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(async () => { await window.renderAt(0); window.__ready = true; });
 if (location.search.includes('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); }
 </script>
 </body>
