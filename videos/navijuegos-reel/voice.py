@@ -1,7 +1,7 @@
 # Narración (voz neuronal es-MX con edge-tts) + tiempos por palabra -> out/voice.wav y timeline.js
 import asyncio, json, os, ssl, subprocess, aiohttp, numpy as np, soundfile as sf, edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
-VOICE, RATE, PITCH = os.environ.get('VOICE', 'es-MX-JorgeNeural'), '+18%', '+2Hz'
+VOICE, RATE, PITCH = os.environ.get('VOICE', 'es-MX-JorgeNeural'), '+20%', '+12Hz'
 SEGS = [
   ('hook',  'Si en tu cena de Navidad todos terminan pegados al celular… guarda este video.'),
   ('intro', 'Encontré una página con más de cincuenta juegos para la cena, y te traigo los cinco mejores. Ojo: el número uno causa peleas.'),

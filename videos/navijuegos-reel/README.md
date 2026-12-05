@@ -15,7 +15,7 @@ palabra con emojis y una cuenta regresiva del 5 al 1. Presenta la página **Navi
 Los subtítulos y los encabezados respetan las zonas seguras de TikTok, Reels y Shorts (arriba y abajo).
 
 ## Archivos
-- `voice.py`: guion + narración con `edge-tts` (voz `es-MX-JorgeNeural`, +18 % de velocidad), con el tiempo de cada palabra. Genera `out/voice.wav`, `out/timeline.json` y `timeline.js`.
+- `voice.py`: guion + narración con `edge-tts` (voz `es-MX-JorgeNeural`, +20 % de velocidad, tono +12 Hz para sonar más alegre), con el tiempo de cada palabra. Genera `out/voice.wav`, `out/timeline.json` y `timeline.js`.
 - `index.html` + `ill.js`: la película. Todo se sincroniza con `timeline.js`. Para verla en vivo, abre `index.html?play`.
 - `audio.py`: música navideña original y efectos (mgaudio de mg-styles-15). `mix.sh`: mezcla voz + música (que baja sola cuando hay voz) + efectos a −14 LUFS.
 - `render.mjs`: captura los cuadros. `navijuegos-reel.mp4`: el video final.
