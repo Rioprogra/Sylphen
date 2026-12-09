@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;background:#f1e9da;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="3840" height="2160"></canvas>
+<script src="timeline.js"></script><script src="geo.js"></script><script src="engine.js"></script><script src="lib.js"></script><script src="film.js"></script>
+<script>
+// vista previa en vivo: index.html?play
+if (location.search.includes('play')) { const t0 = performance.now(); (function f(){ if (window.READY) render(((performance.now()-t0)/1000) % DUR); requestAnimationFrame(f); })(); }
+</script>
+</body></html>

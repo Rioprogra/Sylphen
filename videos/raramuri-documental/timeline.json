@@ -1,0 +1,163 @@
+{
+ "fps": 30,
+ "dur": 180,
+ "parts": [
+  [
+   0,
+   60
+  ],
+  [
+   60,
+   120
+  ],
+  [
+   120,
+   180
+  ]
+ ],
+ "vo": {
+  "1a": 5.0,
+  "1b": 14.2,
+  "1c": 37.2,
+  "2a": 61.6,
+  "2b": 68.2,
+  "2c": 75.6,
+  "2d": 89.0,
+  "2e": 98.8,
+  "3a": 121.6,
+  "3b": 129.6,
+  "3c": 137.6,
+  "3d": 146.8,
+  "3e": 163.2
+ },
+ "scenes": [
+  {
+   "id": "aerialA",
+   "t0": 0,
+   "t1": 7.4,
+   "in": "none"
+  },
+  {
+   "id": "map",
+   "t0": 6.2,
+   "t1": 22.0,
+   "in": "mist"
+  },
+  {
+   "id": "canyon",
+   "t0": 20.6,
+   "t1": 36.4,
+   "in": "brush"
+  },
+  {
+   "id": "pueblo",
+   "t0": 35.0,
+   "t1": 52.6,
+   "in": "mist"
+  },
+  {
+   "id": "aerialB",
+   "t0": 51.2,
+   "t1": 60.0,
+   "in": "brush"
+  },
+  {
+   "id": "milpa",
+   "t0": 60.0,
+   "t1": 75.6,
+   "in": "none"
+  },
+  {
+   "id": "objetos",
+   "t0": 74.4,
+   "t1": 81.6,
+   "in": "page"
+  },
+  {
+   "id": "cabras",
+   "t0": 80.4,
+   "t1": 89.6,
+   "in": "brush"
+  },
+  {
+   "id": "fiesta",
+   "t0": 88.4,
+   "t1": 97.0,
+   "in": "mist"
+  },
+  {
+   "id": "ropa",
+   "t0": 95.8,
+   "t1": 101.2,
+   "in": "page"
+  },
+  {
+   "id": "tejer",
+   "t0": 100.0,
+   "t1": 109.4,
+   "in": "brush"
+  },
+  {
+   "id": "fiestaB",
+   "t0": 108.2,
+   "t1": 120.0,
+   "in": "mist"
+  },
+  {
+   "id": "cosmos",
+   "t0": 120.0,
+   "t1": 138.2,
+   "in": "none"
+  },
+  {
+   "id": "ceremonia",
+   "t0": 137.0,
+   "t1": 152.4,
+   "in": "mist"
+  },
+  {
+   "id": "familias",
+   "t0": 151.2,
+   "t1": 163.4,
+   "in": "brush"
+  },
+  {
+   "id": "aerialC",
+   "t0": 162.2,
+   "t1": 180.0,
+   "in": "mist"
+  }
+ ],
+ "chapters": [
+  {
+   "t0": 7.6,
+   "t1": 20.0,
+   "n": "Tema 1",
+   "txt": "Localización geográfica"
+  },
+  {
+   "t0": 36.4,
+   "t1": 50.0,
+   "n": "Tema 2",
+   "txt": "Número de habitantes"
+  },
+  {
+   "t0": 60.8,
+   "t1": 74.0,
+   "n": "Tema 3",
+   "txt": "Formas de vida"
+  },
+  {
+   "t0": 89.4,
+   "t1": 99.0,
+   "n": "Tema 4",
+   "txt": "Tradiciones y costumbres"
+  },
+  {
+   "t0": 120.8,
+   "t1": 136.0,
+   "n": "Tema 5",
+   "txt": "Cosmología: formas de ver el mundo"
+  }
+ ]
+}

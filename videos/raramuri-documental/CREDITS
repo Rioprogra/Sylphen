@@ -1,0 +1,31 @@
+Rarámuri — documental educativo en acuarela (3 partes de 60 s) · fuentes y licencias
+====================================================================================
+
+VOZ
+  Microsoft Edge TTS (servicio en línea), voz neuronal "es-MX-JorgeNeural" (-6 % de velocidad, -3 Hz),
+  generada con edge-tts (rany2/edge-tts, LGPL-3.0). El uso de la voz se rige por los términos de ese servicio.
+
+MÚSICA (composición original para este video, guion en music.py)
+  Muestras CC0 1.0:
+  - Violín, chelos, flauta dulce: VS Chamber Orchestra Community Edition y Versilian Community Sample Library
+    (Versilian Studios / Sam Gossner) — github.com/sgossner/VSCO-2-CE · github.com/sgossner/VCSL
+  - Guitarra de nylon: FreePats (freepats.zenvoid.org)
+  - Tambor de marco y sonajas (shaker): VCSL
+  Reproducidas con el sampler de lemo-opuscar (core/audio/sampler.py, licencia MIT, LemoLab).
+  Ambiente y efectos (viento, río, aves, grillos, fuego, pincel): sintetizados en código (music.py).
+
+DATOS DEL MAPA
+  Natural Earth 1:50m países y 1:10m estados/provincias (dominio público), naturalearthdata.com,
+  vía github.com/nvkelso/natural-earth-vector. Solo se dibujan México, el estado de Chihuahua y la tierra vecina.
+  La zona de la Sierra Tarahumara en el mapa es aproximada (ilustrativa).
+
+TIPOGRAFÍAS (SIL Open Font License 1.1, vía @fontsource en npm; licencias en fonts/)
+  Cormorant Garamond — Christian Thalmann · Caveat — Impallari Type · IBM Plex Mono — IBM
+
+DIBUJO
+  Todo pintado en código (paper.py, engine.js, lib.js, film.js). Motor de pinceladas tomado de
+  lemo-opuscar/styles/watercolor (MIT, LemoLab); estilo "Watercolor Brush" de lemo-opuscar como guía.
+  No hay fotografías, video de archivo ni imágenes generadas por IA. Las personas son ilustraciones; no retratan a nadie.
+
+DATOS (ver FACTS.md)
+  INEGI, Censo de Población y Vivienda 2020.
