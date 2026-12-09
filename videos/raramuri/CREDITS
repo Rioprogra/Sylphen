@@ -1,0 +1,26 @@
+Rarámuri — documental educativo en tres partes (3 × 60 s)
+Pintado y musicalizado con código. Ningún cuadro es fotografía ni sale de un modelo de video.
+
+Motor de pintura
+  engine/impasto.js, engine/plate.js, scenes/common.js (parte): estilo "Impasto · Palette Knife" de
+  lemo-opuscar (https://github.com/lemomo-ai/lemo-opuscar), código bajo licencia MIT.
+
+Mapa
+  Contorno de México y sus estados: @svg-maps/mexico 2.0.0 (Victor Cazanave), CC BY 4.0.
+  Licencia completa en data/mexico-LICENSE.md. La ubicación de la Sierra Tarahumara se dibujó a mano, aproximada.
+
+Voz
+  Narración sintetizada con Microsoft Edge TTS, voz es-US-AlonsoNeural.
+
+Música (samples CC0)
+  Violín solo y flauta: Versilian Studios, VS Chamber Orchestra 2 Community Edition (CC0).
+  Guitarra española: FreePats, Spanish Classical Guitar (CC0).
+  Tambor de marco y sonaja (shaker): Versilian Community Sample Library, VCSL (CC0).
+  Ambiente (viento, río, fuego, aves): sintetizado con ruido filtrado.
+
+Tipografía
+  Cormorant Garamond y Cormorant SC (Christian Thalmann), SIL Open Font License 1.1 (fonts/OFL.txt).
+
+Dato censal en pantalla
+  "Más de 90 000 hablantes de rarámuri": Censo de Población y Vivienda 2020, INEGI.
+  Cifra aproximada; verificar contra las tablas del INEGI antes de publicar.

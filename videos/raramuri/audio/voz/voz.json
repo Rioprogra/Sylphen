@@ -1,0 +1,1153 @@
+{
+ "p1": [
+  {
+   "key": "p1_0",
+   "text": "En el norte de México, dentro del estado de Chihuahua, habita el pueblo indígena rarámuri, también conocido como tarahumara.",
+   "dur": 8.191,
+   "words": [
+    {
+     "t": -0.08,
+     "d": 0.192,
+     "w": "En"
+    },
+    {
+     "t": 0.125,
+     "d": 0.137,
+     "w": "el"
+    },
+    {
+     "t": 0.276,
+     "d": 0.343,
+     "w": "norte"
+    },
+    {
+     "t": 0.633,
+     "d": 0.096,
+     "w": "de"
+    },
+    {
+     "t": 0.742,
+     "d": 0.548,
+     "w": "México"
+    },
+    {
+     "t": 1.606,
+     "d": 0.329,
+     "w": "dentro"
+    },
+    {
+     "t": 1.948,
+     "d": 0.164,
+     "w": "del"
+    },
+    {
+     "t": 2.127,
+     "d": 0.384,
+     "w": "estado"
+    },
+    {
+     "t": 2.524,
+     "d": 0.123,
+     "w": "de"
+    },
+    {
+     "t": 2.661,
+     "d": 0.562,
+     "w": "Chihuahua"
+    },
+    {
+     "t": 3.538,
+     "d": 0.425,
+     "w": "habita"
+    },
+    {
+     "t": 3.977,
+     "d": 0.11,
+     "w": "el"
+    },
+    {
+     "t": 4.1,
+     "d": 0.315,
+     "w": "pueblo"
+    },
+    {
+     "t": 4.429,
+     "d": 0.548,
+     "w": "indígena"
+    },
+    {
+     "t": 4.991,
+     "d": 0.63,
+     "w": "rarámuri"
+    },
+    {
+     "t": 5.937,
+     "d": 0.452,
+     "w": "también"
+    },
+    {
+     "t": 6.403,
+     "d": 0.603,
+     "w": "conocido"
+    },
+    {
+     "t": 7.02,
+     "d": 0.274,
+     "w": "como"
+    },
+    {
+     "t": 7.307,
+     "d": 0.726,
+     "w": "tarahumara"
+    }
+   ]
+  },
+  {
+   "key": "p1_1",
+   "text": "Su territorio se encuentra principalmente en la Sierra Tarahumara,",
+   "dur": 3.881,
+   "words": [
+    {
+     "t": -0.068,
+     "d": 0.26,
+     "w": "Su"
+    },
+    {
+     "t": 0.206,
+     "d": 0.603,
+     "w": "territorio"
+    },
+    {
+     "t": 0.823,
+     "d": 0.123,
+     "w": "se"
+    },
+    {
+     "t": 0.96,
+     "d": 0.48,
+     "w": "encuentra"
+    },
+    {
+     "t": 1.453,
+     "d": 0.905,
+     "w": "principalmente"
+    },
+    {
+     "t": 2.372,
+     "d": 0.082,
+     "w": "en"
+    },
+    {
+     "t": 2.467,
+     "d": 0.096,
+     "w": "la"
+    },
+    {
+     "t": 2.577,
+     "d": 0.425,
+     "w": "Sierra"
+    },
+    {
+     "t": 3.016,
+     "d": 0.726,
+     "w": "Tarahumara"
+    }
+   ]
+  },
+  {
+   "key": "p1_2",
+   "text": "una región de grandes montañas, barrancas y bosques.",
+   "dur": 3.627,
+   "words": [
+    {
+     "t": -0.048,
+     "d": 0.233,
+     "w": "una"
+    },
+    {
+     "t": 0.199,
+     "d": 0.425,
+     "w": "región"
+    },
+    {
+     "t": 0.637,
+     "d": 0.082,
+     "w": "de"
+    },
+    {
+     "t": 0.733,
+     "d": 0.439,
+     "w": "grandes"
+    },
+    {
+     "t": 1.185,
+     "d": 0.685,
+     "w": "montañas"
+    },
+    {
+     "t": 2.145,
+     "d": 0.63,
+     "w": "barrancas"
+    },
+    {
+     "t": 2.789,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 2.858,
+     "d": 0.644,
+     "w": "bosques"
+    }
+   ]
+  },
+  {
+   "key": "p1_3",
+   "text": "De acuerdo con datos censales, miles de personas conservan esta identidad cultural y su lengua,",
+   "dur": 5.913,
+   "words": [
+    {
+     "t": -0.047,
+     "d": 0.137,
+     "w": "De"
+    },
+    {
+     "t": 0.104,
+     "d": 0.425,
+     "w": "acuerdo"
+    },
+    {
+     "t": 0.542,
+     "d": 0.192,
+     "w": "con"
+    },
+    {
+     "t": 0.748,
+     "d": 0.288,
+     "w": "datos"
+    },
+    {
+     "t": 1.049,
+     "d": 0.672,
+     "w": "censales"
+    },
+    {
+     "t": 2.036,
+     "d": 0.356,
+     "w": "miles"
+    },
+    {
+     "t": 2.406,
+     "d": 0.096,
+     "w": "de"
+    },
+    {
+     "t": 2.516,
+     "d": 0.548,
+     "w": "personas"
+    },
+    {
+     "t": 3.078,
+     "d": 0.603,
+     "w": "conservan"
+    },
+    {
+     "t": 3.695,
+     "d": 0.219,
+     "w": "esta"
+    },
+    {
+     "t": 3.928,
+     "d": 0.576,
+     "w": "identidad"
+    },
+    {
+     "t": 4.517,
+     "d": 0.548,
+     "w": "cultural"
+    },
+    {
+     "t": 5.079,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 5.147,
+     "d": 0.151,
+     "w": "su"
+    },
+    {
+     "t": 5.312,
+     "d": 0.466,
+     "w": "lengua"
+    }
+   ]
+  },
+  {
+   "key": "p1_4",
+   "text": "distribuidas en numerosas comunidades de la región.",
+   "dur": 3.233,
+   "words": [
+    {
+     "t": -0.075,
+     "d": 0.905,
+     "w": "distribuidas"
+    },
+    {
+     "t": 0.843,
+     "d": 0.096,
+     "w": "en"
+    },
+    {
+     "t": 0.953,
+     "d": 0.617,
+     "w": "numerosas"
+    },
+    {
+     "t": 1.583,
+     "d": 0.726,
+     "w": "comunidades"
+    },
+    {
+     "t": 2.323,
+     "d": 0.082,
+     "w": "de"
+    },
+    {
+     "t": 2.419,
+     "d": 0.11,
+     "w": "la"
+    },
+    {
+     "t": 2.543,
+     "d": 0.548,
+     "w": "región"
+    }
+   ]
+  }
+ ],
+ "p2": [
+  {
+   "key": "p2_0",
+   "text": "La vida cotidiana de los rarámuri está relacionada con la naturaleza y el trabajo comunitario.",
+   "dur": 5.757,
+   "words": [
+    {
+     "t": -0.067,
+     "d": 0.164,
+     "w": "La"
+    },
+    {
+     "t": 0.111,
+     "d": 0.26,
+     "w": "vida"
+    },
+    {
+     "t": 0.385,
+     "d": 0.576,
+     "w": "cotidiana"
+    },
+    {
+     "t": 0.975,
+     "d": 0.123,
+     "w": "de"
+    },
+    {
+     "t": 1.112,
+     "d": 0.178,
+     "w": "los"
+    },
+    {
+     "t": 1.303,
+     "d": 0.521,
+     "w": "rarámuri"
+    },
+    {
+     "t": 1.838,
+     "d": 0.274,
+     "w": "está"
+    },
+    {
+     "t": 2.126,
+     "d": 0.713,
+     "w": "relacionada"
+    },
+    {
+     "t": 2.852,
+     "d": 0.178,
+     "w": "con"
+    },
+    {
+     "t": 3.044,
+     "d": 0.069,
+     "w": "la"
+    },
+    {
+     "t": 3.126,
+     "d": 0.822,
+     "w": "naturaleza"
+    },
+    {
+     "t": 3.962,
+     "d": 0.164,
+     "w": "y"
+    },
+    {
+     "t": 4.141,
+     "d": 0.123,
+     "w": "el"
+    },
+    {
+     "t": 4.278,
+     "d": 0.493,
+     "w": "trabajo"
+    },
+    {
+     "t": 4.785,
+     "d": 0.836,
+     "w": "comunitario"
+    }
+   ]
+  },
+  {
+   "key": "p2_1",
+   "text": "Muchas familias practican la agricultura, cultivando principalmente maíz y frijol.",
+   "dur": 5.343,
+   "words": [
+    {
+     "t": -0.053,
+     "d": 0.397,
+     "w": "Muchas"
+    },
+    {
+     "t": 0.358,
+     "d": 0.535,
+     "w": "familias"
+    },
+    {
+     "t": 0.906,
+     "d": 0.562,
+     "w": "practican"
+    },
+    {
+     "t": 1.482,
+     "d": 0.069,
+     "w": "la"
+    },
+    {
+     "t": 1.564,
+     "d": 0.781,
+     "w": "agricultura"
+    },
+    {
+     "t": 2.606,
+     "d": 0.644,
+     "w": "cultivando"
+    },
+    {
+     "t": 3.264,
+     "d": 0.891,
+     "w": "principalmente"
+    },
+    {
+     "t": 4.168,
+     "d": 0.439,
+     "w": "maíz"
+    },
+    {
+     "t": 4.621,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 4.689,
+     "d": 0.521,
+     "w": "frijol"
+    }
+   ]
+  },
+  {
+   "key": "p2_2",
+   "text": "También elaboran artesanías y preparan alimentos tradicionales.",
+   "dur": 4.141,
+   "words": [
+    {
+     "t": -0.084,
+     "d": 0.425,
+     "w": "También"
+    },
+    {
+     "t": 0.354,
+     "d": 0.507,
+     "w": "elaboran"
+    },
+    {
+     "t": 0.875,
+     "d": 0.864,
+     "w": "artesanías"
+    },
+    {
+     "t": 1.752,
+     "d": 0.082,
+     "w": "y"
+    },
+    {
+     "t": 1.848,
+     "d": 0.535,
+     "w": "preparan"
+    },
+    {
+     "t": 2.397,
+     "d": 0.589,
+     "w": "alimentos"
+    },
+    {
+     "t": 3.0,
+     "d": 1.028,
+     "w": "tradicionales"
+    }
+   ]
+  },
+  {
+   "key": "p2_3",
+   "text": "Entre sus costumbres destacan las celebraciones comunitarias, las danzas, la música y el uso de vestimentas tradicionales.",
+   "dur": 8.046,
+   "words": [
+    {
+     "t": -0.072,
+     "d": 0.356,
+     "w": "Entre"
+    },
+    {
+     "t": 0.298,
+     "d": 0.219,
+     "w": "sus"
+    },
+    {
+     "t": 0.531,
+     "d": 0.603,
+     "w": "costumbres"
+    },
+    {
+     "t": 1.148,
+     "d": 0.507,
+     "w": "destacan"
+    },
+    {
+     "t": 1.668,
+     "d": 0.11,
+     "w": "las"
+    },
+    {
+     "t": 1.792,
+     "d": 0.754,
+     "w": "celebraciones"
+    },
+    {
+     "t": 2.559,
+     "d": 0.905,
+     "w": "comunitarias"
+    },
+    {
+     "t": 3.724,
+     "d": 0.206,
+     "w": "las"
+    },
+    {
+     "t": 3.944,
+     "d": 0.521,
+     "w": "danzas"
+    },
+    {
+     "t": 4.739,
+     "d": 0.11,
+     "w": "la"
+    },
+    {
+     "t": 4.862,
+     "d": 0.548,
+     "w": "música"
+    },
+    {
+     "t": 5.424,
+     "d": 0.151,
+     "w": "y"
+    },
+    {
+     "t": 5.588,
+     "d": 0.137,
+     "w": "el"
+    },
+    {
+     "t": 5.739,
+     "d": 0.26,
+     "w": "uso"
+    },
+    {
+     "t": 6.013,
+     "d": 0.11,
+     "w": "de"
+    },
+    {
+     "t": 6.137,
+     "d": 0.726,
+     "w": "vestimentas"
+    },
+    {
+     "t": 6.877,
+     "d": 1.042,
+     "w": "tradicionales"
+    }
+   ]
+  },
+  {
+   "key": "p2_4",
+   "text": "Estas prácticas fortalecen su identidad y permiten transmitir sus conocimientos de generación en generación.",
+   "dur": 6.622,
+   "words": [
+    {
+     "t": -0.077,
+     "d": 0.439,
+     "w": "Estas"
+    },
+    {
+     "t": 0.375,
+     "d": 0.576,
+     "w": "prácticas"
+    },
+    {
+     "t": 0.965,
+     "d": 0.699,
+     "w": "fortalecen"
+    },
+    {
+     "t": 1.677,
+     "d": 0.123,
+     "w": "su"
+    },
+    {
+     "t": 1.814,
+     "d": 0.617,
+     "w": "identidad"
+    },
+    {
+     "t": 2.445,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 2.513,
+     "d": 0.576,
+     "w": "permiten"
+    },
+    {
+     "t": 3.103,
+     "d": 0.672,
+     "w": "transmitir"
+    },
+    {
+     "t": 3.788,
+     "d": 0.219,
+     "w": "sus"
+    },
+    {
+     "t": 4.021,
+     "d": 0.795,
+     "w": "conocimientos"
+    },
+    {
+     "t": 4.83,
+     "d": 0.082,
+     "w": "de"
+    },
+    {
+     "t": 4.926,
+     "d": 0.658,
+     "w": "generación"
+    },
+    {
+     "t": 5.597,
+     "d": 0.11,
+     "w": "en"
+    },
+    {
+     "t": 5.721,
+     "d": 0.768,
+     "w": "generación"
+    }
+   ]
+  }
+ ],
+ "p3": [
+  {
+   "key": "p3_0",
+   "text": "Para el pueblo rarámuri, la naturaleza tiene un significado fundamental en su manera de comprender el mundo.",
+   "dur": 6.698,
+   "words": [
+    {
+     "t": -0.088,
+     "d": 0.247,
+     "w": "Para"
+    },
+    {
+     "t": 0.172,
+     "d": 0.096,
+     "w": "el"
+    },
+    {
+     "t": 0.282,
+     "d": 0.343,
+     "w": "pueblo"
+    },
+    {
+     "t": 0.638,
+     "d": 0.617,
+     "w": "rarámuri"
+    },
+    {
+     "t": 1.625,
+     "d": 0.082,
+     "w": "la"
+    },
+    {
+     "t": 1.721,
+     "d": 0.754,
+     "w": "naturaleza"
+    },
+    {
+     "t": 2.489,
+     "d": 0.315,
+     "w": "tiene"
+    },
+    {
+     "t": 2.818,
+     "d": 0.137,
+     "w": "un"
+    },
+    {
+     "t": 2.968,
+     "d": 0.795,
+     "w": "significado"
+    },
+    {
+     "t": 3.777,
+     "d": 0.754,
+     "w": "fundamental"
+    },
+    {
+     "t": 4.544,
+     "d": 0.11,
+     "w": "en"
+    },
+    {
+     "t": 4.668,
+     "d": 0.137,
+     "w": "su"
+    },
+    {
+     "t": 4.819,
+     "d": 0.384,
+     "w": "manera"
+    },
+    {
+     "t": 5.216,
+     "d": 0.123,
+     "w": "de"
+    },
+    {
+     "t": 5.353,
+     "d": 0.617,
+     "w": "comprender"
+    },
+    {
+     "t": 5.984,
+     "d": 0.11,
+     "w": "el"
+    },
+    {
+     "t": 6.107,
+     "d": 0.466,
+     "w": "mundo"
+    }
+   ]
+  },
+  {
+   "key": "p3_1",
+   "text": "Su cosmovisión está relacionada con la tierra, los seres vivos, sus creencias y la vida comunitaria.",
+   "dur": 6.571,
+   "words": [
+    {
+     "t": -0.068,
+     "d": 0.247,
+     "w": "Su"
+    },
+    {
+     "t": 0.192,
+     "d": 0.672,
+     "w": "cosmovisión"
+    },
+    {
+     "t": 0.878,
+     "d": 0.26,
+     "w": "está"
+    },
+    {
+     "t": 1.152,
+     "d": 0.713,
+     "w": "relacionada"
+    },
+    {
+     "t": 1.878,
+     "d": 0.178,
+     "w": "con"
+    },
+    {
+     "t": 2.07,
+     "d": 0.096,
+     "w": "la"
+    },
+    {
+     "t": 2.18,
+     "d": 0.425,
+     "w": "tierra"
+    },
+    {
+     "t": 2.961,
+     "d": 0.123,
+     "w": "los"
+    },
+    {
+     "t": 3.098,
+     "d": 0.329,
+     "w": "seres"
+    },
+    {
+     "t": 3.441,
+     "d": 0.37,
+     "w": "vivos"
+    },
+    {
+     "t": 4.057,
+     "d": 0.274,
+     "w": "sus"
+    },
+    {
+     "t": 4.345,
+     "d": 0.713,
+     "w": "creencias"
+    },
+    {
+     "t": 5.072,
+     "d": 0.069,
+     "w": "y"
+    },
+    {
+     "t": 5.154,
+     "d": 0.11,
+     "w": "la"
+    },
+    {
+     "t": 5.277,
+     "d": 0.302,
+     "w": "vida"
+    },
+    {
+     "t": 5.592,
+     "d": 0.85,
+     "w": "comunitaria"
+    }
+   ]
+  },
+  {
+   "key": "p3_2",
+   "text": "Sus ceremonias y tradiciones expresan el respeto por su entorno y mantienen vivos los conocimientos heredados de sus antepasados.",
+   "dur": 7.88,
+   "words": [
+    {
+     "t": -0.078,
+     "d": 0.274,
+     "w": "Sus"
+    },
+    {
+     "t": 0.21,
+     "d": 0.644,
+     "w": "ceremonias"
+    },
+    {
+     "t": 0.868,
+     "d": 0.069,
+     "w": "y"
+    },
+    {
+     "t": 0.95,
+     "d": 0.713,
+     "w": "tradiciones"
+    },
+    {
+     "t": 1.676,
+     "d": 0.589,
+     "w": "expresan"
+    },
+    {
+     "t": 2.279,
+     "d": 0.11,
+     "w": "el"
+    },
+    {
+     "t": 2.403,
+     "d": 0.521,
+     "w": "respeto"
+    },
+    {
+     "t": 2.937,
+     "d": 0.192,
+     "w": "por"
+    },
+    {
+     "t": 3.143,
+     "d": 0.096,
+     "w": "su"
+    },
+    {
+     "t": 3.252,
+     "d": 0.521,
+     "w": "entorno"
+    },
+    {
+     "t": 3.787,
+     "d": 0.082,
+     "w": "y"
+    },
+    {
+     "t": 3.883,
+     "d": 0.603,
+     "w": "mantienen"
+    },
+    {
+     "t": 4.5,
+     "d": 0.425,
+     "w": "vivos"
+    },
+    {
+     "t": 4.938,
+     "d": 0.151,
+     "w": "los"
+    },
+    {
+     "t": 5.103,
+     "d": 0.809,
+     "w": "conocimientos"
+    },
+    {
+     "t": 5.925,
+     "d": 0.548,
+     "w": "heredados"
+    },
+    {
+     "t": 6.487,
+     "d": 0.082,
+     "w": "de"
+    },
+    {
+     "t": 6.583,
+     "d": 0.219,
+     "w": "sus"
+    },
+    {
+     "t": 6.816,
+     "d": 0.946,
+     "w": "antepasados"
+    }
+   ]
+  },
+  {
+   "key": "p3_3",
+   "text": "Esta forma de ver el mundo es una parte esencial de su identidad cultural.",
+   "dur": 4.424,
+   "words": [
+    {
+     "t": -0.068,
+     "d": 0.343,
+     "w": "Esta"
+    },
+    {
+     "t": 0.288,
+     "d": 0.329,
+     "w": "forma"
+    },
+    {
+     "t": 0.631,
+     "d": 0.123,
+     "w": "de"
+    },
+    {
+     "t": 0.768,
+     "d": 0.192,
+     "w": "ver"
+    },
+    {
+     "t": 0.974,
+     "d": 0.11,
+     "w": "el"
+    },
+    {
+     "t": 1.097,
+     "d": 0.37,
+     "w": "mundo"
+    },
+    {
+     "t": 1.481,
+     "d": 0.151,
+     "w": "es"
+    },
+    {
+     "t": 1.645,
+     "d": 0.192,
+     "w": "una"
+    },
+    {
+     "t": 1.851,
+     "d": 0.343,
+     "w": "parte"
+    },
+    {
+     "t": 2.207,
+     "d": 0.548,
+     "w": "esencial"
+    },
+    {
+     "t": 2.769,
+     "d": 0.096,
+     "w": "de"
+    },
+    {
+     "t": 2.879,
+     "d": 0.123,
+     "w": "su"
+    },
+    {
+     "t": 3.016,
+     "d": 0.617,
+     "w": "identidad"
+    },
+    {
+     "t": 3.646,
+     "d": 0.63,
+     "w": "cultural"
+    }
+   ]
+  },
+  {
+   "key": "p3_4",
+   "text": "Conocer al pueblo rarámuri es reconocer la riqueza cultural de México y la importancia de respetar y preservar nuestras culturas indígenas.",
+   "dur": 8.409,
+   "words": [
+    {
+     "t": -0.084,
+     "d": 0.507,
+     "w": "Conocer"
+    },
+    {
+     "t": 0.437,
+     "d": 0.123,
+     "w": "al"
+    },
+    {
+     "t": 0.574,
+     "d": 0.343,
+     "w": "pueblo"
+    },
+    {
+     "t": 0.93,
+     "d": 0.576,
+     "w": "rarámuri"
+    },
+    {
+     "t": 1.519,
+     "d": 0.164,
+     "w": "es"
+    },
+    {
+     "t": 1.698,
+     "d": 0.603,
+     "w": "reconocer"
+    },
+    {
+     "t": 2.314,
+     "d": 0.11,
+     "w": "la"
+    },
+    {
+     "t": 2.438,
+     "d": 0.466,
+     "w": "riqueza"
+    },
+    {
+     "t": 2.917,
+     "d": 0.521,
+     "w": "cultural"
+    },
+    {
+     "t": 3.452,
+     "d": 0.082,
+     "w": "de"
+    },
+    {
+     "t": 3.548,
+     "d": 0.589,
+     "w": "México"
+    },
+    {
+     "t": 4.151,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 4.22,
+     "d": 0.11,
+     "w": "la"
+    },
+    {
+     "t": 4.343,
+     "d": 0.713,
+     "w": "importancia"
+    },
+    {
+     "t": 5.069,
+     "d": 0.11,
+     "w": "de"
+    },
+    {
+     "t": 5.193,
+     "d": 0.548,
+     "w": "respetar"
+    },
+    {
+     "t": 5.755,
+     "d": 0.055,
+     "w": "y"
+    },
+    {
+     "t": 5.823,
+     "d": 0.617,
+     "w": "preservar"
+    },
+    {
+     "t": 6.454,
+     "d": 0.439,
+     "w": "nuestras"
+    },
+    {
+     "t": 6.906,
+     "d": 0.576,
+     "w": "culturas"
+    },
+    {
+     "t": 7.495,
+     "d": 0.795,
+     "w": "indígenas"
+    }
+   ]
+  }
+ ]
+}
