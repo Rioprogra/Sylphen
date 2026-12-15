@@ -13,8 +13,9 @@ SEGS = [
   ('gol2',  '¡Gol! ¡Tres a tres en el global!', '+24%', '+16Hz', .6),
   ('pen1',  'Penales. Uno a uno. Le toca al Piojo…', '+4%', '+4Hz', .9),
   ('pen2',  'Y la falla.', '+0%', '+2Hz', 1.0),
-  ('fin',   'Cruz Azul metió los cinco. Cinco a cuatro. Su ex equipo, bicampeón. Y la trece… tendrá que esperar.', '+8%', '+4Hz', .5),
-  ('cta',   '¿Héroe o villano? Te leo en los comentarios.', '+12%', '+10Hz', 0),
+  ('fin',   'Cruz Azul metió los cinco. Cinco a cuatro. Su ex equipo, bicampeón. Y la trece… tendrá que esperar.', '+8%', '+4Hz', .9),
+  ('poema', 'Qué larga debió ser esa noche para el Piojo. Toda la temporada cargó con el equipo… y en once pasos, todo el peso del campeonato cayó sobre sus hombros. Pero un penal no borra lo que nos dio: el gol que nos devolvió la vida, la ilusión de la trece. Los héroes también fallan… y los grandes, siempre vuelven.', '-2%', '+3Hz', .7),
+  ('cta',   '¿Héroe o villano? Para nosotros… siempre héroe. Te leo en los comentarios.', '+6%', '+8Hz', 0),
 ]
 LEAD, TAIL, SR = .6, 2.4, 48000
 

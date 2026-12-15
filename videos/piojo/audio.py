@@ -84,10 +84,16 @@ for k in range(4): drum.add(drums.taiko('taiko', 1.0), t0 + k * BEAT)
 t0, t1 = ST('pen1') - .2, W('pen2', 'falla')
 low.add(synth.pad(['D2', 'A2'], t1 - t0 + .3, .5, 'dark'), t0)
 # derrota: cuerdas tristes
-t0, t1 = W('pen2', 'falla') + .6, ST('cta') - .1
+t0, t1 = W('pen2', 'falla') + .6, ST('poema') - .1
 chords([Dm, Bb, Gm, A], t0, t1, 'strings', str_, .55); chords([Dm, Bb, Gm, A], t0, t1, 'warm', pad, .45)
-# cierre
-t0 = ST('cta') - .1; chords([Dm], t0, DUR - .3, 'dark', pad, .6); low.add(synth.bass('D1', DUR - t0 - .3, .7, 'analog'), t0)
+# parte poética: cuerdas cálidas que se van abriendo (Fa mayor)
+t0, t1 = ST('poema') - .1, ST('cta') - .1
+seq = [F_, C, Dm, Bb, F_, C, Bb, ['C3', 'F3', 'A3']]
+chords(seq, t0, t1, 'strings', str_, .5); chords(seq, t0, t1, 'warm', pad, .4)
+L = (t1 - t0) / len(seq)
+for i, nt in enumerate(['F1', 'C2', 'D2', 'A#1', 'F1', 'C2', 'A#1', 'F1']): low.add(synth.bass(nt, L, .5, 'analog'), t0 + i * L)
+# cierre: acorde mayor que se queda
+t0 = ST('cta') - .1; chords([['F2', 'C3', 'F3', 'A3', 'C4']], t0, DUR - .3, 'strings', str_, .55); chords([['F2', 'A2', 'C3']], t0, DUR - .3, 'warm', pad, .5)
 for k in ('pad', 'str'): m[k].duck(by='drum', depth=2.5, release=.2)
 m.export(os.path.join(OUT, 'music.wav'), lufs=-16, tp=-1.5)
 
@@ -129,7 +135,8 @@ fx.add(sfx.impact('trailer', 1.1), W('pen2', 'falla')); fx.add(sfx.glitch(.35), 
 amb.add(crowd(5.5, .7, 12, swell=(1.0, 2.0)), W('fin', 'Su') - .6)
 for i in range(5): fx.add(sfx.text_hit('pop'), ST('fin') + i * (W('fin', 'Cinco') - ST('fin')) / 6, gain=-10)
 fx.add(sfx.impact('cinematic', .9), W('fin', 'Cinco')); fx.add(sfx.shutter('dslr'), W('fin', 'Su') - .2)
-fx.add(sfx.whoosh(1.0), W('fin', 'bicampeón') + .9)
-fx.add(sfx.impact('cinematic', .9), ST('cta')); fx.add(sfx.text_hit('glitch'), W('cta', 'villano'))
+fx.add(sfx.whoosh(1.0), W('fin', 'Y') - .3)
+fx.add(sfx.impact('soft', .8), ST('cta')); fx.add(sfx.swish(.3), W('cta', 'Para') + .1); fx.add(sfx.shimmer_hit('A5'), W('cta', 'siempre'))
+for w in ('Toda', 'y', 'Pero', 'Los'): fx.add(sfx.whoosh(.9, peak=.4), W('poema', w) - .2, gain=-8)
 x.export(os.path.join(OUT, 'sfx.wav'), lufs=-18, tp=-1.5)
 print('ok')

@@ -570,7 +570,7 @@ function sFin(t) {
   // la foto real del final: Cruz Azul festejando (izquierda) y el llanto de Chivas (derecha)
   const tPh = tSu - .2, kp = ramp(t, tPh, tPh + .25);
   if (kp > 0) {
-    const im = IMG.llanto, sc = 3.1 + (t - tPh) * .03, pan = eio(ramp(t, tB + .9, tY + .1));
+    const im = IMG.llanto, sc = 3.1 + (t - tPh) * .03, pan = eio(ramp(t, tY - .5, tY + .3));
     const ox = lerp(540 - 168 * sc, 540 - 505 * sc, pan), oy = 980 - 228 * sc;
     c.save(); c.globalAlpha = kp;
     c.filter = 'blur(28px) brightness(.45)'; c.drawImage(im, -400, -200, W + 800, H + 400); c.filter = 'none';
@@ -579,34 +579,88 @@ function sFin(t) {
     c.fillStyle = vg3; c.fillRect(0, 0, W, H);
     c.restore();
     c.save(); c.globalAlpha = hit(t, tPh, .35); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore();
-    const kb = back(clamp(ramp(t, tB - .25, tB + .15))) * (1 - ramp(t, tB + .9, tB + 1.2));
+    const kb = back(clamp(ramp(t, tB - .25, tB + .15))) * (1 - ramp(t, tY - .6, tY - .3));
     if (kb > 0) { c.save(); c.translate(W / 2, 330); c.scale(kb, kb);
       txt('CRUZ AZUL BICAMPEÓN', 0, 40, 104, { color: '#fff', glow: 'rgba(47,107,255,1)', stroke: '#000', sw: 8 }); c.restore(); }
-    txt('EL ÚNICO PENAL FALLADO', W / 2, 330, 84, { color: GOLD, alpha: ramp(t, tY - .2, tY + .2) * (1 - ramp(t, tE - .4, tE - .2)), stroke: '#000', sw: 9 });
-    txt('LA 13 TENDRÁ QUE ESPERAR', W / 2, 330, 84, { color: '#fff', alpha: ramp(t, tE - .3, tE + .1), stroke: '#000', sw: 9, glow: 'rgba(228,0,43,.8)' });
+    txt('LA 13 TENDRÁ QUE ESPERAR', W / 2, 330, 84, { color: '#fff', alpha: ramp(t, tY - .1, tY + .3), stroke: '#000', sw: 9, glow: 'rgba(228,0,43,.8)' });
   }
 }
 
+// la parte poética: empatía con el Piojo
+function caption2(line, y, a, size = 74, col = '#fff', glow = 'rgba(245,197,66,.7)') {
+  if (a <= 0) return; txt(line, W / 2, y + (1 - eo(a)) * 24, size, { color: col, alpha: a, stroke: '#000', sw: 8, glow });
+}
+function sPoema(t) {
+  const t0 = ST('poema'), tT = Wt('poema', 'Toda'), tY = Wt('poema', 'y'), tP = Wt('poema', 'Pero'), tG = Wt('poema', 'gol'), tL = Wt('poema', 'Los'), tGr = Wt('poema', 'grandes');
+  const fadeIn = (a, d = .4) => clamp((t - a) / d), part = t < tT - .2 ? 0 : t < tY - .15 ? 1 : t < tP - .2 ? 2 : t < tL - .2 ? 3 : 4;
+  if (part === 0) { // la noche más larga: la foto del llanto, lenta y fría
+    const im = IMG.llanto, sc = 3.2 + (t - t0) * .05, ox = 540 - 505 * sc, oy = 980 - 228 * sc;
+    c.save(); c.filter = 'blur(28px) brightness(.35)'; c.drawImage(im, -400, -200, W + 800, H + 400); c.filter = 'grayscale(.55) brightness(.8) contrast(1.05)';
+    c.drawImage(im, ox, oy, im.width * sc, im.height * sc); c.restore();
+    c.save(); c.globalCompositeOperation = 'overlay'; c.fillStyle = 'rgba(40,70,160,.45)'; c.fillRect(0, 0, W, H); c.restore();
+    caption2('LA NOCHE MÁS LARGA', 330, fadeIn(t0 + .2, .8), 92, '#dfe8ff', 'rgba(120,160,255,.7)');
+  } else if (part === 1) { // toda la temporada al hombro: él, con luz cálida
+    night(t, '#140b06', 'rgba(245,170,70,.35)', 800); floodlights(t, .45, 260);
+    const k = fadeIn(tT - .2, .5);
+    c.save(); c.globalAlpha = k; photo(W / 2 + 20, 1060, 1.12 + (t - tT) * .03, { glow: 'rgba(255,200,120,.8)', filter: 'sepia(.25) saturate(1.1)' }); c.restore();
+    caption2('TODA LA TEMPORADA', 300, fadeIn(tT, .4), 84, GOLD);
+    caption2('CARGÓ CON EL EQUIPO', 400, fadeIn(Wt('poema', 'cargó'), .4), 84, '#fff');
+  } else if (part === 2) { // once pasos, todo el peso: solo, bajo un foco
+    c.fillStyle = '#030304'; c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(W / 2, 1280, 20, W / 2, 1100, 820); g.addColorStop(0, 'rgba(255,240,215,.38)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.save(); c.globalCompositeOperation = 'lighter'; const cone = c.createLinearGradient(0, 0, 0, 1500); cone.addColorStop(0, 'rgba(255,245,225,.0)'); cone.addColorStop(1, 'rgba(255,245,225,.16)');
+    c.fillStyle = cone; c.beginPath(); c.moveTo(470, 0); c.lineTo(610, 0); c.lineTo(860, 1560); c.lineTo(220, 1560); c.fill(); c.restore();
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(W / 2, 1555, 260, 30, 0, 0, 7); c.fill();
+    const sink = eio(ramp(t, Wt('poema', 'todo'), tP - .3));
+    figure(lerpPose(POSE.stand, POSE.down, sink), W / 2, 1550, 9, { stripes: ['rgba(228,0,43,.7)', 'rgba(255,255,255,.3)'], rim: 'rgba(255,235,205,.95)', blur: 40, mullet: true });
+    ball(W / 2 + 120, 1545, 26);
+    caption2('ONCE PASOS', 330, fadeIn(Wt('poema', 'once'), .35), 96, '#fff');
+    caption2('TODO EL PESO DEL CAMPEONATO', 440, fadeIn(Wt('poema', 'peso'), .4), 66, GOLD);
+    caption2('SOBRE SUS HOMBROS', 520, fadeIn(Wt('poema', 'hombros'), .4), 66, GOLD);
+  } else if (part === 3) { // lo que nos dio: el gol, en dorado
+    stadiumNight(t, 'rgba(245,170,70,.4)', .4, [RED, WHITE, GOLD]);
+    confetti(t, tP, [RED, WHITE, GOLD], .55, 140, 44);
+    photo(W / 2 + 40, 1040, 1.25 + (t - tP) * .025, { glow: 'rgba(255,220,150,.9)', filter: 'sepia(.2) saturate(1.15)' });
+    caption2('UN PENAL NO BORRA', 300, fadeIn(tP, .4), 84, '#fff');
+    caption2('LO QUE NOS DIO', 400, fadeIn(Wt('poema', 'dio'), .4), 84, GOLD);
+    const kg = fadeIn(tG - .1, .3);
+    if (kg > 0) { c.save(); c.globalAlpha = kg; c.translate(W / 2, 1600); c.scale(.9 + .1 * kg, .9 + .1 * kg);
+      c.fillStyle = 'rgba(10,10,14,.9)'; rr(-330, -70, 660, 130, 18); c.fill(); txt("107'  ·  GLOBAL 3 - 3", 0, 22, 70, { color: GOLD }); c.restore(); }
+  } else { // los grandes siempre vuelven: amanecer dorado
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120a04'); g.addColorStop(.55, '#5a2e0c'); g.addColorStop(1, '#0a0503'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sun = c.createRadialGradient(W / 2, 1150, 10, W / 2, 1150, 900); sun.addColorStop(0, `rgba(255,205,120,${.55 + .15 * ramp(t, tL, tGr + 1)})`); sun.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sun; c.fillRect(0, 0, W, H);
+    photo(W / 2 + 20, 1030 - (t - tL) * 6, 1.18 + (t - tL) * .02, { glow: 'rgba(255,215,140,1)', filter: 'saturate(1.1)' });
+    caption2('LOS HÉROES TAMBIÉN FALLAN', 300, fadeIn(tL, .4), 76, '#fff');
+    caption2('Y LOS GRANDES', 410, fadeIn(Wt('poema', 'y', 1) - .05, .35), 90, GOLD);
+    caption2('SIEMPRE VUELVEN', 520, fadeIn(Wt('poema', 'siempre'), .35), 110, GOLD, 'rgba(255,200,90,1)');
+  }
+  // destello suave entre partes
+  for (const tb of [tT - .2, tY - .15, tP - .2, tL - .2]) { const f = hit(t, tb, .3); if (f > .01) { c.save(); c.globalAlpha = f * .35; c.fillStyle = '#fff3dc'; c.fillRect(0, 0, W, H); c.restore(); } }
+}
+
 function sCta(t) {
-  const t0 = ST('cta'), tV = Wt('cta', 'villano'), tC = Wt('cta', 'Te');
+  const t0 = ST('cta'), tV = Wt('cta', 'villano'), tPa = Wt('cta', 'Para'), tS = Wt('cta', 'siempre'), tC = Wt('cta', 'Te');
   c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-  // dos mitades: héroe (oro) / villano (rojo)
-  const k = eo(ramp(t, t0 - .1, t0 + .4)), kv = eo(ramp(t, tV - .15, tV + .25));
-  c.save(); c.globalAlpha = k; const g1 = c.createRadialGradient(W / 2, 520, 10, W / 2, 520, 700); g1.addColorStop(0, 'rgba(245,197,66,.45)'); g1.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g1; c.fillRect(0, 0, W, 960);
-  txt('¿HÉROE', W / 2, 600, 230, { color: GOLD, glow: 'rgba(245,197,66,.9)', stroke: '#000', sw: 10 }); c.restore();
-  c.save(); c.globalAlpha = kv; const g2 = c.createRadialGradient(W / 2, 1060, 10, W / 2, 1060, 700); g2.addColorStop(0, 'rgba(228,0,43,.45)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g2; c.fillRect(0, 760, W, 900);
-  txt('O VILLANO?', W / 2, 1060, 210, { color: RED, glow: 'rgba(228,0,43,1)', stroke: '#000', sw: 10 }); c.restore();
+  const k = eo(ramp(t, t0 - .1, t0 + .4)), kv = eo(ramp(t, tV - .15, tV + .25)), kx = ramp(t, tPa, tPa + .5), kh = back(clamp(ramp(t, tS - .1, tS + .4)));
+  // al final "villano" se tacha y "héroe" brilla
+  c.save(); c.globalAlpha = k; const g1 = c.createRadialGradient(W / 2, 520, 10, W / 2, 520, 700 + 300 * kh); g1.addColorStop(0, `rgba(245,197,66,${.45 + .25 * kh})`); g1.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g1; c.fillRect(0, 0, W, H);
+  c.translate(W / 2, 600); const sc = 1 + .25 * kh; c.scale(sc, sc);
+  txt(kh > .5 ? 'HÉROE' : '¿HÉROE', 0, 0, 230, { color: GOLD, glow: 'rgba(245,197,66,.9)', stroke: '#000', sw: 10 }); c.restore();
+  c.save(); c.globalAlpha = kv * (1 - .75 * kx); const g2 = c.createRadialGradient(W / 2, 1060, 10, W / 2, 1060, 700); g2.addColorStop(0, 'rgba(228,0,43,.45)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g2; c.fillRect(0, 760, W, 900);
+  txt('O VILLANO?', W / 2, 1060, 210, { color: RED, glow: 'rgba(228,0,43,1)', stroke: '#000', sw: 10 });
+  if (kx > 0) { c.strokeStyle = '#fff'; c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.moveTo(130, 990); c.lineTo(130 + 820 * eo(kx), 990 - 40 * eo(kx)); c.stroke(); }
+  c.restore();
+  txt('PARA NOSOTROS, SIEMPRE', W / 2, 820, 64, { color: '#fff', alpha: ramp(t, tPa, tPa + .4), stroke: '#000', sw: 8 });
   const kc = back(clamp(ramp(t, tC - .1, tC + .3)));
   if (kc > 0) { c.save(); c.translate(W / 2, 1270); c.scale(kc, kc); c.fillStyle = '#fff'; rr(-330, -70, 660, 120, 60); c.fill();
     txt('COMENTA  ⬇', 0, 25, 76, { color: '#000' }); c.restore(); }
-  // fundido final
-  c.save(); c.globalAlpha = ramp(t, TL.dur - 1.0, TL.dur - .1); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.restore();
+  c.save(); c.globalAlpha = ramp(t, TL.dur - 1.2, TL.dur - .1); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.restore();
 }
 
 // orden y cortes
 const SCENES = [
   [0, sHook], [ST('mund') - .15, sMundial], [ST('final') - .1, sFinal], [ST('vta1') - .15, sVuelta], [ST('vta2') - .1, sParadela],
-  [ST('gol1') - .15, sGolBuild], [ST('gol2') - .02, sGol], [ST('pen1') - .2, sPenales], [ST('fin') - .25, sFin], [ST('cta') - .15, sCta],
+  [ST('gol1') - .15, sGolBuild], [ST('gol2') - .02, sGol], [ST('pen1') - .2, sPenales], [ST('fin') - .25, sFin], [ST('poema') - .25, sPoema], [ST('cta') - .15, sCta],
 ];
 function renderAt(t) {
   c.save(); c.clearRect(0, 0, W, H);
@@ -621,11 +675,11 @@ function renderAt(t) {
   // fundido de entrada
   if (t < .5) { c.save(); c.globalAlpha = 1 - t / .5; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.restore(); }
   // etiqueta superior (zona segura)
-  if (t < ST('cta') - .2) {
+  if (t < ST('poema') - .2) {
     c.save(); c.globalAlpha = .9; c.fillStyle = 'rgba(0,0,0,.55)'; rr(W / 2 - 250, 150, 500, 58, 29); c.fill();
     txt('FINAL · APERTURA 2026', W / 2, 192, 36, { color: '#fff', ls: 4 }); c.restore();
   }
-  CAPCOL = () => (t > Wt('pen2', 'falla') - .1 && t < ST('cta')) ? '#ff4d5e' : GOLD;
+  CAPCOL = () => (t > Wt('pen2', 'falla') - .1 && t < ST('poema') - .2) ? '#ff4d5e' : GOLD;
   captions(t);
   // grano + viñeta
   c.save(); c.globalAlpha = .07; c.globalCompositeOperation = 'overlay'; c.drawImage(grain[Math.floor(t * FPS) % 4], 0, 0, W, H); c.restore();
