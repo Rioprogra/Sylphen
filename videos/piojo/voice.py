@@ -1,20 +1,20 @@
 # Narración dramática (edge-tts, es-MX-JorgeNeural) + tiempo de cada palabra -> out/voice.wav, out/timeline.json, timeline.js
 import asyncio, json, os, ssl, subprocess, aiohttp, numpy as np, soundfile as sf, edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
-VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural')
+VOICE = os.environ.get('VOICE', 'es-AR-TomasNeural')
 # (clave, texto, velocidad, tono, pausa después)
 SEGS = [
-  ('hook',  'Nos devolvió la ilusión de la trece… y nos la quitó desde los once pasos.', '-6%', '-6Hz', .55),
-  ('mund',  'Venía de brillar en el Mundial: titular en los cinco partidos y tres asistencias. Récord de México en una Copa del Mundo.', '+4%', '-4Hz', .45),
-  ('final', 'Final contra Cruz Azul… su ex equipo. En la ida, perdimos dos a uno.', '-4%', '-6Hz', .5),
-  ('vta1',  'Vuelta en el Akron. Chivas gana uno a cero y empata el global. Gudiño lo tapa todo.', '+2%', '-5Hz', .3),
-  ('vta2',  'Y al minuto noventa y dos… Paradela. Uno a uno. La trece se nos escapaba.', '-8%', '-8Hz', .55),
-  ('gol1',  'Tiempo extra. Minuto ciento siete. Castañeda la cruza… y aparece el Piojo…', '+6%', '-3Hz', .12),
-  ('gol2',  '¡Gol! ¡Tres a tres en el global!', '+14%', '+6Hz', .6),
-  ('pen1',  'Penales. Uno a uno. Le toca al Piojo…', '-10%', '-8Hz', .9),
-  ('pen2',  'Y la falla.', '-14%', '-10Hz', 1.0),
-  ('fin',   'Cruz Azul metió los cinco. Cinco a cuatro. Su ex equipo, bicampeón. Y la trece… tendrá que esperar.', '-8%', '-8Hz', .5),
-  ('cta',   '¿Héroe o villano? Te leo en los comentarios.', '+0%', '-4Hz', 0),
+  ('hook',  'Nos devolvió la ilusión de la trece… y nos la quitó desde los once pasos.', '+10%', '+8Hz', .55),
+  ('mund',  'Venía de brillar en el Mundial: titular en los cinco partidos y tres asistencias. Récord de México en una Copa del Mundo.', '+16%', '+10Hz', .45),
+  ('final', 'Final contra Cruz Azul… su ex equipo. En la ida, perdimos dos a uno.', '+10%', '+6Hz', .5),
+  ('vta1',  'Vuelta en el Akron. Chivas gana uno a cero y empata el global. Gudiño lo tapa todo.', '+14%', '+8Hz', .3),
+  ('vta2',  'Y al minuto noventa y dos… Paradela. Uno a uno. La trece se nos escapaba.', '+6%', '+4Hz', .55),
+  ('gol1',  'Tiempo extra. Minuto ciento siete. Castañeda la cruza… y aparece el Piojo…', '+16%', '+8Hz', .12),
+  ('gol2',  '¡Gol! ¡Tres a tres en el global!', '+24%', '+16Hz', .6),
+  ('pen1',  'Penales. Uno a uno. Le toca al Piojo…', '+4%', '+4Hz', .9),
+  ('pen2',  'Y la falla.', '+0%', '+2Hz', 1.0),
+  ('fin',   'Cruz Azul metió los cinco. Cinco a cuatro. Su ex equipo, bicampeón. Y la trece… tendrá que esperar.', '+8%', '+4Hz', .5),
+  ('cta',   '¿Héroe o villano? Te leo en los comentarios.', '+12%', '+10Hz', 0),
 ]
 LEAD, TAIL, SR = .6, 2.4, 48000
 
