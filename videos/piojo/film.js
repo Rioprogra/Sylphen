@@ -25,6 +25,24 @@ const ST = k => SEG[k].start;
 // colores
 const RED = '#E4002B', WHITE = '#F4F1EA', BLUE = '#1747C7', BLUE2 = '#2F6BFF', GOLD = '#F5C542', GREEN = '#0E7A45', INK = '#07070B';
 
+// ---------- fotos (las dio el usuario) ----------
+const IMG = {};
+const loadImg = (k, src) => new Promise(r => { const im = new Image(); im.onload = () => { IMG[k] = im; r(); }; im.src = src; });
+// la foto recortada del Piojo: centro de la cara en (582, 420) de img/piojo.png
+function photo(cx, cy, s, o = {}) {
+  const im = IMG.piojo; c.save();
+  if (o.filter) c.filter = o.filter;
+  if (o.glow) { c.shadowColor = o.glow; c.shadowBlur = 60; }
+  c.drawImage(im, cx - 582 * s, cy - 420 * s, im.width * s, im.height * s);
+  c.restore();
+  if (o.tint) { // tinte solo sobre la figura
+    const g = document.createElement('canvas'); g.width = W; g.height = H; const x = g.getContext('2d');
+    x.drawImage(im, cx - 582 * s, cy - 420 * s, im.width * s, im.height * s);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = o.tint; x.fillRect(0, 0, W, H);
+    c.save(); c.globalCompositeOperation = o.tintMode || 'overlay'; c.drawImage(g, 0, 0); c.restore();
+  }
+}
+
 // ---------- grano ----------
 const grain = [0, 1, 2, 3].map(i => {
   const g = document.createElement('canvas'); g.width = 540; g.height = 960;
@@ -255,7 +273,7 @@ function sHook(t) {
   night(t, '#14070b', 'rgba(228,0,43,.22)', 900);
   floodlights(t, .7, 250);
   const z = 1.5 + t * .025, red = ramp(t, tV - .1, tV + .3);
-  drawPiojo(c, W / 2 + 20, 1130, z, { expr: 'focus', rim: red > .5 ? '#ff3b55' : '#ffc46b', sweat: red > .5 });
+  photo(W / 2 + 20, 1080, .9 * z / 1.5 * 1.45, { glow: red > .5 ? 'rgba(255,40,70,.8)' : 'rgba(255,200,120,.7)', filter: `saturate(${1 - red * .5}) contrast(1.1)` });
   // luz partida: oro a la izquierda, rojo a la derecha (el rojo gana al decir "quitó")
   c.save(); c.globalCompositeOperation = 'overlay';
   const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, `rgba(245,197,66,${.75 * (1 - red * .7)})`); g.addColorStop(.5, 'rgba(128,128,128,0)'); g.addColorStop(1, `rgba(228,0,43,${.35 + .5 * red})`);
@@ -452,7 +470,7 @@ function sGol(t) {
   confetti(t, t0, [RED, WHITE], 1, 220, 8);
   const sh = hit(t, t0, .7) * 26;
   c.save(); c.translate(n1(t * 50) * sh, n1(t * 47 + 3) * sh);
-  drawPiojo(c, W / 2, 1060 - eo(ramp(t, t0, t0 + .4)) * 30, 1.35, { expr: 'shout', rim: '#ffe2b0', tilt: -.06 });
+  photo(W / 2 + 40, 1060 - eo(ramp(t, t0, t0 + .4)) * 30, 1.3 + (t - t0) * .04, { glow: 'rgba(255,240,210,.9)', filter: 'saturate(1.2) contrast(1.1)' });
   const k = back(clamp(ramp(t, t0 - .05, t0 + .3)));
   c.save(); c.translate(W / 2, 400); c.rotate(-.06); c.scale(k, k);
   txt('¡GOOOL!', 0, 80, 230, { color: '#fff', stroke: RED, sw: 22, glow: 'rgba(255,255,255,.9)' }); c.restore();
@@ -510,7 +528,8 @@ function sPenales(t) {
   shootout(W / 2, 250, [t > tU ? 1 : -1, -1, -1, -1, -1], [t > tU + .35 ? 1 : -1, -1, -1, -1, -1], eo(ramp(t, tU - .2, tU + .2)), .9);
   if (t > tT - .15 && t < SEG.pen1.end) { // primer plano: tenso, sudando
     c.save(); c.globalAlpha = ramp(t, tT - .15, tT + .05); c.fillStyle = '#050307'; c.fillRect(0, 0, W, H);
-    drawPiojo(c, W / 2, 1010, 1.8 + (t - tT) * .1, { expr: 'focus', rim: '#ff6b7a', sweat: true });
+    photo(W / 2, 1180, 2.9 + (t - tT) * .25, { filter: 'grayscale(.75) contrast(1.35) brightness(.85)', tint: 'rgba(228,0,43,.55)' });
+    const vg2 = c.createLinearGradient(0, 1250, 0, 1500); vg2.addColorStop(0, 'rgba(5,3,7,0)'); vg2.addColorStop(1, 'rgba(5,3,7,1)'); c.fillStyle = vg2; c.fillRect(0, 1250, W, 700);
     c.restore(); }
   if (t > tT - .1 && t < SEG.pen1.end) txt('LE TOCA AL PIOJO', W / 2, 400, 92, { color: GOLD, alpha: ramp(t, tT - .1, tT + .2), stroke: '#000', sw: 10 });
   // corte a negro en el disparo, luego FALLA
@@ -548,27 +567,23 @@ function sFin(t) {
   const k5 = back(clamp(ramp(t, t5 - .1, t5 + .3)));
   if (k5 > 0 && ka > 0) { c.save(); c.globalAlpha = ka; c.translate(W / 2, 720); c.scale(k5, k5);
     txt('4 - 5', 0, 90, 260, { color: '#fff', stroke: '#000', sw: 12, glow: 'rgba(47,107,255,.9)' }); c.restore(); }
-  if (blue > 0) {
-    const kb = back(clamp(ramp(t, tB - .25, tB + .15)));
-    c.save(); c.translate(W / 2, 520); c.scale(kb, kb);
-    txt('CRUZ AZUL', 0, 0, 150, { color: '#fff', glow: 'rgba(47,107,255,1)', stroke: '#000', sw: 8 });
-    txt('BICAMPEÓN', 0, 170, 170, { color: '#9fc0ff', glow: 'rgba(47,107,255,1)', stroke: '#000', sw: 8 }); c.restore();
-      }
-  // la 13… tendrá que esperar
-  const tc = tB + .7, kc = ramp(t, tc, tc + .35);
-  if (kc > 0) { // el llanto: él al frente, compañeros abatidos detrás
-    c.save(); c.globalAlpha = kc;
-    night(t, '#0a0610', 'rgba(47,107,255,.25)', 600); floodlights(t, .45, 260);
-    stands(t, [BLUE2, '#9fb8ff', '#fff'], 560, 1000, .45, 1); pitch(1000, 1, '#06150c');
-    confetti(t, tSu, [BLUE2, '#ffffff'], .35, 90, 33);
-    const mates = [[150, 1130, 'crouch', 4.2], [330, 1080, 'down', 3.6], [800, 1100, 'crouch', 3.8], [960, 1150, 'hands', 4.4], [620, 1060, 'down', 3.2]];
-    for (const [x, y, p, sc] of mates) figure(POSE[p], x, y, sc, { stripes: ['rgba(228,0,43,.55)', 'rgba(255,255,255,.2)'], rim: 'rgba(120,150,255,.6)', blur: 18 });
-    const fl = .5 + .5 * Math.max(0, Math.sin(t * 18));
-    txt('13', W / 2, 860, 560, { color: 'rgba(0,0,0,0)', stroke: `rgba(228,0,43,${.35 + .3 * fl * (t < tE ? 1 : 0)})`, sw: 7, alpha: ramp(t, tY - .2, tY + .5) });
-    drawPiojo(c, W / 2 + 10, 1090 + (t - tc) * 8, 1.5 + (t - tc) * .03, { expr: 'cry', tears: clamp((t - tc) / 1.5), rim: '#7aa2ff', tilt: .04 });
+  // la foto real del final: Cruz Azul festejando (izquierda) y el llanto de Chivas (derecha)
+  const tPh = tSu - .2, kp = ramp(t, tPh, tPh + .25);
+  if (kp > 0) {
+    const im = IMG.llanto, sc = 3.1 + (t - tPh) * .03, pan = eio(ramp(t, tB + .9, tY + .1));
+    const ox = lerp(540 - 168 * sc, 540 - 505 * sc, pan), oy = 980 - 228 * sc;
+    c.save(); c.globalAlpha = kp;
+    c.filter = 'blur(28px) brightness(.45)'; c.drawImage(im, -400, -200, W + 800, H + 400); c.filter = 'none';
+    c.filter = `contrast(1.08) saturate(${lerp(1.1, .75, pan)})`; c.drawImage(im, ox, oy, im.width * sc, im.height * sc); c.filter = 'none';
+    const vg3 = c.createLinearGradient(0, 0, 0, H); vg3.addColorStop(0, 'rgba(0,0,0,.75)'); vg3.addColorStop(.2, 'rgba(0,0,0,0)'); vg3.addColorStop(.72, 'rgba(0,0,0,0)'); vg3.addColorStop(1, 'rgba(0,0,0,.85)');
+    c.fillStyle = vg3; c.fillRect(0, 0, W, H);
     c.restore();
-    txt('EL ÚNICO PENAL FALLADO DE LA FINAL', W / 2, 330, 50, { color: GOLD, alpha: kc * (1 - ramp(t, tY - .3, tY)), ls: 2, stroke: '#000', sw: 8 });
-    txt('LA 13 TENDRÁ QUE ESPERAR', W / 2, 330, 70, { color: '#fff', alpha: ramp(t, tE - .3, tE + .1), stroke: '#000', sw: 8 });
+    c.save(); c.globalAlpha = hit(t, tPh, .35); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore();
+    const kb = back(clamp(ramp(t, tB - .25, tB + .15))) * (1 - ramp(t, tB + .9, tB + 1.2));
+    if (kb > 0) { c.save(); c.translate(W / 2, 330); c.scale(kb, kb);
+      txt('CRUZ AZUL BICAMPEÓN', 0, 40, 104, { color: '#fff', glow: 'rgba(47,107,255,1)', stroke: '#000', sw: 8 }); c.restore(); }
+    txt('EL ÚNICO PENAL FALLADO', W / 2, 330, 84, { color: GOLD, alpha: ramp(t, tY - .2, tY + .2) * (1 - ramp(t, tE - .4, tE - .2)), stroke: '#000', sw: 9 });
+    txt('LA 13 TENDRÁ QUE ESPERAR', W / 2, 330, 84, { color: '#fff', alpha: ramp(t, tE - .3, tE + .1), stroke: '#000', sw: 9, glow: 'rgba(228,0,43,.8)' });
   }
 }
 
@@ -620,7 +635,7 @@ function renderAt(t) {
 }
 window.renderAt = renderAt;
 
-document.fonts.load('100px Anton').then(() => {
+Promise.all([document.fonts.load('100px Anton'), loadImg('piojo', 'img/piojo.png'), loadImg('llanto', 'img/final-llanto.png')]).then(() => {
   window.__ready = true;
   if (location.search.includes('play')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % TL.dur); requestAnimationFrame(loop); }; loop(); }
   else renderAt(+(new URLSearchParams(location.search).get('t') || 2));
